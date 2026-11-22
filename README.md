@@ -1,9 +1,12 @@
 # Md. Niazul Islam Naim — Portfolio
 
+[![Live Portfolio](https://img.shields.io/badge/Live_Portfolio-Visit_Site-008B8B?style=for-the-badge&logo=vercel&logoColor=white)](https://niazulnaimportfolio.vercel.app/)
 [![GitHub](https://img.shields.io/badge/GitHub-Niazul11-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Niazul11)
 [![React](https://img.shields.io/badge/React-19-149eca?style=for-the-badge&logo=react&logoColor=white)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-646cff?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
+
+**[Live Portfolio](https://niazulnaimportfolio.vercel.app/)** · [Highlights](#highlights) · [Featured Work](#featured-work) · [Technology Stack](#technology-stack) · [Local Development](#local-development)
 
 A responsive, accessible developer portfolio for **Md. Niazul Islam Naim**, a Full-Stack Developer and final-year Computer Science and Engineering student at Daffodil International University.
 
@@ -111,8 +114,8 @@ Aliases such `/about`, `/projects`, `/skills`, and `/experience` are normalized 
 ### Installation
 
 ```bash
-git clone https://github.com/Niazul11/niazul-naim-portfolio.git
-cd niazul-naim-portfolio
+git clone https://github.com/Niazul11/niazul_naim_portfolio.git
+cd niazul_naim_portfolio
 npm install
 ```
 
