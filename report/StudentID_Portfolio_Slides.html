@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudentID_Portfolio — Assignment Presentation Slides</title>
+    <style>
+      @page {
+        size: 13.333in 7.5in;
+        margin: 0;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --teal: #007e82;
+        --teal-dark: #005f63;
+        --teal-soft: #e6f6f6;
+        --cyan-soft: #eff9fc;
+        --ink: #0f172a;
+        --muted: #475569;
+        --line: #cbd5e1;
+        --surface: #ffffff;
+        --bg: #f1f5f9;
+      }
+      body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: #0f172a;
+        color: var(--ink);
+        line-height: 1.45;
+      }
+
+      /* Interactive Presenter Bar (Screen Only) */
+      .presenter-bar {
+        position: fixed;
+        bottom: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(15, 23, 42, 0.92);
+        color: #f8fafc;
+        border: 1px solid rgba(148, 163, 184, 0.3);
+        border-radius: 999px;
+        padding: 7px 16px;
+        font-size: 12.5px;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      }
+      .presenter-bar button {
+        background: #1e293b;
+        color: #f8fafc;
+        border: 1px solid #334155;
+        border-radius: 999px;
+        padding: 4px 12px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .presenter-bar button:hover {
+        background: var(--teal);
+        border-color: var(--teal);
+      }
+      .presenter-count {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        min-width: 58px;
+        text-align: center;
+        color: #5eead4;
+        font-weight: 600;
+      }
+
+      .deck {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+        padding: 24px 0 76px;
+      }
+
+      .slide {
+        width: 13.333in;
+        height: 7.5in;
+        background: linear-gradient(155deg, #ffffff 0%, #f8fcfc 65%, #edf8fa 100%);
+        position: relative;
+        overflow: hidden;
+        padding: 0.48in 0.58in 0.56in;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        border-radius: 10px;
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
+      }
+
+      .slide-accent-bar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 6px;
+        background: linear-gradient(90deg, var(--teal) 0%, #0ea5e9 60%, var(--teal) 100%);
+      }
+
+      .slide-header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        border-bottom: 2px solid var(--teal);
+        padding-bottom: 8px;
+        margin-bottom: 14px;
+      }
+      .slide-kicker {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--teal);
+      }
+      .slide-title {
+        font-size: 24px;
+        font-weight: 800;
+        color: var(--ink);
+        letter-spacing: -0.02em;
+        margin-top: 2px;
+      }
+      .slide-body {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .slide-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-top: 1px solid var(--line);
+        padding-top: 8px;
+        margin-top: 10px;
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      /* Cover Slide */
+      .cover-slide {
+        background: radial-gradient(circle at 88% 18%, rgba(0, 126, 130, 0.14), transparent 45%),
+          linear-gradient(155deg, #ffffff 0%, #f4fbfb 100%);
+        padding: 0.72in 0.78in;
+      }
+      .cover-pill {
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: var(--teal-soft);
+        border: 1px solid #99d8da;
+        color: var(--teal-dark);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+      .cover-h1 {
+        font-size: 40px;
+        font-weight: 800;
+        line-height: 1.12;
+        letter-spacing: -0.025em;
+        color: var(--ink);
+        margin: 18px 0 10px;
+      }
+      .cover-sub {
+        font-size: 16px;
+        color: var(--muted);
+        max-width: 780px;
+      }
+      .cover-grid {
+        display: grid;
+        grid-template-columns: 1.25fr 0.85fr;
+        gap: 24px;
+        margin-top: 28px;
+      }
+      .card {
+        background: #ffffff;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 16px 18px;
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      }
+      .card-teal {
+        background: #f3fbfb;
+        border-color: #99d8da;
+      }
+      .card h3 {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--teal-dark);
+        margin-bottom: 8px;
+      }
+      .meta-row {
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 1px solid #e2e8f0;
+        padding: 6px 0;
+        font-size: 13px;
+      }
+      .meta-row:last-child {
+        border-bottom: none;
+      }
+      .meta-row span {
+        color: var(--muted);
+      }
+      .meta-row strong {
+        color: var(--ink);
+      }
+
+      /* Grids & Typography */
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        align-items: stretch;
+      }
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        align-items: stretch;
+      }
+      .grid-12-7-5 {
+        display: grid;
+        grid-template-columns: 1.38fr 0.92fr;
+        gap: 20px;
+        align-items: center;
+      }
+      .list {
+        margin-left: 18px;
+        font-size: 13.2px;
+        color: #1e293b;
+      }
+      .list li {
+        margin-bottom: 7px;
+      }
+      code {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.9em;
+        background: #e2e8f0;
+        padding: 1px 5px;
+        border-radius: 4px;
+        color: #0f172a;
+      }
+      pre {
+        background: #0f172a;
+        color: #e2e8f0;
+        border-radius: 8px;
+        padding: 10px 12px;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 10.2px;
+        line-height: 1.38;
+        white-space: pre-wrap;
+        word-break: break-word;
+        margin: 8px 0;
+      }
+      .img-frame {
+        background: #ffffff;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 8px;
+        text-align: center;
+      }
+      .img-frame img {
+        display: block;
+        margin: 0 auto;
+        max-width: 100%;
+        height: auto;
+        border-radius: 6px;
+        border: 1px solid #e2e8f0;
+      }
+      .img-cap {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--muted);
+        margin-top: 5px;
+      }
+
+      /* 5-Screenshot Grid (Slide 8) */
+      .shot-grid {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 10px;
+      }
+      .shot-top {
+        grid-column: span 2;
+      }
+      .shot-bottom {
+        grid-column: span 3;
+      }
+      .shot-grid .img-frame img {
+        max-height: 2.02in;
+        width: auto;
+        object-fit: contain;
+      }
+
+      table.slide-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12.2px;
+      }
+      table.slide-table th,
+      table.slide-table td {
+        border: 1px solid var(--line);
+        padding: 7px 10px;
+        text-align: left;
+      }
+      table.slide-table th {
+        background: #f1f5f9;
+        color: var(--ink);
+        font-weight: 700;
+      }
+
+      .chip {
+        display: inline-block;
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: var(--teal-soft);
+        border: 1px solid #99d8da;
+        color: var(--teal-dark);
+        font-size: 11.5px;
+        font-weight: 600;
+        margin: 2px 3px 2px 0;
+      }
+
+      @media screen {
+        body.present-mode .deck {
+          padding: 0;
+          gap: 0;
+        }
+        body.present-mode .slide {
+          display: none;
+          width: 100vw;
+          height: 100vh;
+          border-radius: 0;
+          box-shadow: none;
+        }
+        body.present-mode .slide.active-slide {
+          display: flex;
+        }
+      }
+
+      @media print {
+        body {
+          background: #ffffff;
+        }
+        .presenter-bar {
+          display: none !important;
+        }
+        .deck {
+          display: block;
+          padding: 0;
+          gap: 0;
+        }
+        .slide {
+          display: flex !important;
+          width: 13.333in;
+          height: 7.5in;
+          border-radius: 0;
+          box-shadow: none;
+          page-break-after: always;
+          break-after: page;
+        }
+        .slide:last-child {
+          page-break-after: auto;
+          break-after: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="presenter-bar" aria-label="Slide controls">
+      <button type="button" id="prevBtn">← Prev</button>
+      <span class="presenter-count" id="counter">1 / 10</span>
+      <button type="button" id="nextBtn">Next →</button>
+      <button type="button" id="modeBtn">Single-Slide View</button>
+    </div>
+
+    <div class="deck" id="deck">
+      <!-- ==================== SLIDE 1: COVER ==================== -->
+      <section class="slide cover-slide active-slide">
+        <div class="slide-accent-bar"></div>
+        <div>
+          <span class="cover-pill">Web Engineering Assignment Presentation</span>
+          <h1 class="cover-h1">Multi-Page Personal Portfolio Website</h1>
+          <p class="cover-sub">
+            Planning, Semantic HTML5 / CSS3 / TypeScript Implementation, Contact Form Validation &amp; Testing Analysis
+          </p>
+
+          <div class="cover-grid">
+            <div class="card">
+              <h3>Presenter &amp; Academic Details</h3>
+              <div class="meta-row"><span>Student Name</span><strong>Md. Niazul Islam Naim</strong></div>
+              <div class="meta-row"><span>Student ID</span><strong>[Enter Your DIU Student ID]</strong></div>
+              <div class="meta-row"><span>Batch / Section</span><strong>[Enter Batch &amp; Section]</strong></div>
+              <div class="meta-row"><span>Course Teacher</span><strong>[Enter Course Teacher Name]</strong></div>
+              <div class="meta-row"><span>Department</span><strong>CSE, Daffodil International University</strong></div>
+              <div class="meta-row"><span>Submission Date</span><strong>November 22, 2026</strong></div>
+            </div>
+
+            <div class="card card-teal">
+              <h3>Assignment Rubric Alignment (5 Marks)</h3>
+              <ul class="list" style="margin-top: 6px;">
+                <li><strong>Part-A (2 Marks):</strong> Purpose, target audience, design rationale, sitemap diagram, Home wireframe &amp; page roles.</li>
+                <li><strong>Part-B (2 Marks):</strong> 5 linked pages, shared navigation, HTML5 structure, lists, table, images, links, 3 snippets &amp; screenshots.</li>
+                <li><strong>Part-C (1 Mark):</strong> Contact form, 2-browser testing, 2 problems solved, tag justification &amp; future scope.</li>
+              </ul>
+              <div style="margin-top: 10px;">
+                <span class="chip">Original Work</span>
+                <span class="chip">5 Linked Pages</span>
+                <span class="chip">Zero Templates</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>Md. Niazul Islam Naim · niajulnaim@gmail.com · github.com/Niazul11</span>
+          <span>Slide 1 / 10</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 2: INTRODUCTION ==================== -->
+      <section class="slide">
+        <div class="slide-accent-bar"></div>
+        <div class="slide-header">
+          <div>
+            <p class="slide-kicker">Section 01 · Overview</p>
+            <h2 class="slide-title">Introduction &amp; Personal Content Scope</h2>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="card">
+              <h3>Project Identity &amp; Stack</h3>
+              <ul class="list">
+                <li><strong>Owner:</strong> Md. Niazul Islam Naim (Final-Year CSE Student, DIU).</li>
+                <li><strong>Architecture:</strong> Original 5-page portfolio with shared sticky navigation bar, breadcrumbs, footer, and search palette.</li>
+                <li><strong>Technologies Used:</strong> Semantic HTML5, CSS3 &amp; Tailwind CSS tokens, TypeScript / JavaScript, and React client-side routing.</li>
+                <li><strong>Accessibility &amp; UX:</strong> Light/Dark mode, high-contrast switch, text-size control, and English / Bangla (EN / বাং) localization.</li>
+              </ul>
+            </div>
+
+            <div class="card card-teal">
+              <h3>Authentic Content Included</h3>
+              <ul class="list">
+                <li><strong>Name &amp; Profile:</strong> Full-Stack Developer based in Dhaka, Bangladesh (Graduating Dec 2026).</li>
+                <li><strong>Education:</strong> B.Sc. in CSE (DIU), HSC &amp; SSC in Science (Rajshahi Board).</li>
+                <li><strong>Skills:</strong> 4 structured groups (Languages, Web/Frontend, Backend &amp; DB, Deployment/SQA).</li>
+                <li><strong>Projects &amp; Research:</strong> TECHPULSE, ThreadFlow, Drop-Tower Telemetry Lab, Early Dengue Detection + 3 archive repos.</li>
+                <li><strong>Achievements:</strong> Active Member, DIU Computer &amp; Programming Club + 4 verified credentials.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>Introduction · Authentic Personal Portfolio</span>
+          <span>Slide 2 / 10</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 3: PART-A PLANNING ==================== -->
+      <section class="slide">
+        <div class="slide-accent-bar"></div>
+        <div class="slide-header">
+          <div>
+            <p class="slide-kicker">Part-A · Planning (2 Marks)</p>
+            <h2 class="slide-title">Website Purpose, Target Audience &amp; Design Choice</h2>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="grid-3">
+            <div class="card">
+              <h3>1. What My Website Is</h3>
+              <p style="font-size: 13.5px; color: #334155;">
+                A structured, multi-page engineering portfolio presenting real-world software projects, 3D WebGL work, undergraduate dengue ML research, formal education, skills, and direct communication channels in one verifiable platform.
+              </p>
+            </div>
+            <div class="card card-teal">
+              <h3>2. Target Audience</h3>
+              <ul class="list">
+                <li><strong>Software Recruiters &amp; Hiring Managers</strong> evaluating full-stack skills &amp; CV readiness.</li>
+                <li><strong>Freelance Web Clients</strong> reviewing live e-commerce &amp; operations systems.</li>
+                <li><strong>Academic Faculty &amp; Peers</strong> exploring ML research &amp; club work.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>3. Why This Design</h3>
+              <p style="font-size: 13.5px; color: #334155;">
+                Chose a clean, minimal frosted-glass aesthetic with calm teal/azure contrast, predictable multi-page routing, project filter tabs, and readable typography so technical evaluators inspect code, demos, and credentials in seconds without visual clutter.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>Part-A · Planning &amp; Website Structure</span>
+          <span>Slide 3 / 10</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 4: PART-A SITEMAP & PAGE PURPOSES ==================== -->
+      <section class="slide">
+        <div class="slide-accent-bar"></div>
+        <div class="slide-header">
+          <div>
+            <p class="slide-kicker">Part-A · Architecture</p>
+            <h2 class="slide-title">Website Sitemap &amp; Page Purposes</h2>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="grid-12-7-5">
+            <div class="img-frame">
+              <img src="diagrams/sitemap.png" alt="Portfolio Sitemap Diagram" style="max-height: 4.95in; object-fit: contain;" />
+              <div class="img-cap">Sitemap linking Home (/), Journey (/journey), Work (/work), Credentials (/credentials) &amp; Contact (/contact)</div>
+            </div>
+
+            <div class="card">
+              <h3>Purpose of Each Page</h3>
+              <ul class="list" style="font-size: 12.6px;">
+                <li><strong>Home (<code>/</code>):</strong> Hero overview, availability, role switcher, portrait, 4 stats &amp; 3 focus cards.</li>
+                <li><strong>Journey (<code>/journey</code>):</strong> Focus highlights (<code>&lt;ul&gt;</code>) &amp; chronological timeline (<code>&lt;ol&gt;</code>).</li>
+                <li><strong>Work (<code>/work</code>):</strong> Filterable project cards, detail modals &amp; GitHub repositories <code>&lt;table&gt;</code>.</li>
+                <li><strong>Credentials (<code>/credentials</code>):</strong> Technical stack proficiency, education, certificates &amp; achievements.</li>
+                <li><strong>Contact (<code>/contact</code>):</strong> Direct email/phone links &amp; validated multi-control inquiry form.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>Part-A · Navigation Hierarchy &amp; Page Purposes</span>
+          <span>Slide 4 / 10</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 5: PART-A HOME WIREFRAME ==================== -->
+      <section class="slide">
+        <div class="slide-accent-bar"></div>
+        <div class="slide-header">
+          <div>
+            <p class="slide-kicker">Part-A · Wireframe Sketch</p>
+            <h2 class="slide-title">Home Page Wireframe Matching Live Portfolio</h2>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="grid-12-7-5">
+            <div class="img-frame">
+              <img src="diagrams/home_wireframe.png" alt="Home Page Wireframe" style="max-height: 5.05in; object-fit: contain;" />
+              <div class="img-cap">Digital wireframe of Home (/) matching navigation, hero split, stats bar &amp; lower sections</div>
+            </div>
+
+            <div class="card card-teal">
+              <h3>Key Layout Regions</h3>
+              <ul class="list" style="font-size: 12.6px;">
+                <li><strong>Sticky Navbar:</strong> Far-left Search, Brand Avatar, 5 page links, Language toggle, Theme &amp; Download CV CTA.</li>
+                <li><strong>Welcome Pill:</strong> Centered word-by-word animated terminal greeting bar.</li>
+                <li><strong>Split Hero:</strong> Left column identity, animated role switcher &amp; CTAs; right 4:5 portrait frame.</li>
+                <li><strong>Stats &amp; Focus Grid:</strong> 4-column metric bar + 3-column specialty cards leading into lower sections.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>Part-A · Home Page Digital Wireframe</span>
+          <span>Slide 5 / 10</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 6: PART-B IMPLEMENTATION ==================== -->
+      <section class="slide">
+        <div class="slide-accent-bar"></div>
+        <div class="slide-header">
+          <div>
+            <p class="slide-kicker">Part-B · Implementation (2 Marks)</p>
+            <h2 class="slide-title">HTML5 Structure, Shared Navigation &amp; Required Elements</h2>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="card">
+              <h3>Core Document &amp; Navigation Setup</h3>
+              <ul class="list">
+                <li><strong>HTML5 Skeleton (<code>index.html</code>):</strong> Proper <code>&lt;!doctype html&gt;</code>, <code>&lt;html lang="en"&gt;</code>, <code>&lt;head&gt;</code>, dynamic per-page <code>&lt;title&gt;</code>, and <code>&lt;body&gt;</code>.</li>
+                <li><strong>5 Linked Pages:</strong> Shared sticky <code>&lt;header&gt;</code> navigation menu, subpage breadcrumb <code>&lt;nav&gt;</code>, next-page bar, and <code>&lt;footer&gt;</code> across all routes.</li>
+                <li><strong>Hyperlinks:</strong> Internal routing links (<code>/work</code>, <code>#contact</code>) plus external links with <code>target="_blank" rel="noopener noreferrer"</code> to GitHub, LinkedIn &amp; live demos.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h3>Semantic Content Elements Checklist</h3>
+              <table class="slide-table">
+                <tr>
+                  <th>Requirement</th>
+                  <th>Where Implemented</th>
+                </tr>
+                <tr>
+                  <td><strong>Headings &amp; Paragraphs</strong></td>
+                  <td><code>&lt;h1&gt;</code>–<code>&lt;h4&gt;</code> &amp; <code>&lt;p&gt;</code> across all 5 pages</td>
+                </tr>
+                <tr>
+                  <td><strong>Ordered Lists (<code>&lt;ol&gt;</code>)</strong></td>
+                  <td>Journey timeline &amp; Education timeline</td>
+                </tr>
+                <tr>
+                  <td><strong>Unordered Lists (<code>&lt;ul&gt;</code>)</strong></td>
+                  <td>2023–2026 Focus &amp; Achievements card</td>
+                </tr>
+                <tr>
+                  <td><strong>Images (<code>&lt;img&gt;</code>)</strong></td>
+                  <td>Navbar avatar, Hero portrait &amp; Project mockups</td>
+                </tr>
+                <tr>
+                  <td><strong>Data Table (<code>&lt;table&gt;</code>)</strong></td>
+                  <td>Open-Source Repositories table on Work</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>Part-B · Semantic HTML Implementation</span>
+          <span>Slide 6 / 10</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 7: PART-B 3 CODE SNIPPETS ==================== -->
+      <section class="slide">
+        <div class="slide-accent-bar"></div>
+        <div class="slide-header">
+          <div>
+            <p class="slide-kicker">Part-B · Code Explanation</p>
+            <h2 class="slide-title">Three Own Code Snippets: What They Do &amp; Why Used</h2>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="grid-3">
+            <div class="card">
+              <h3>1. HTML5 Entry (<code>index.html</code>)</h3>
+              <pre>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8" /&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+    &lt;title&gt;Md. Niazul Islam Naim&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;div id="root"&gt;&lt;/div&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre>
+              <p style="font-size: 12px; color: #334155;">
+                <strong>Purpose:</strong> Enforces HTML5 standards mode, UTF-8 text encoding, and mobile viewport scaling across devices.
+              </p>
+            </div>
+
+            <div class="card">
+              <h3>2. Repo Table (<code>SelectedWorkSection</code>)</h3>
+              <pre>&lt;table className="w-full text-left"&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th scope="col"&gt;Repository&lt;/th&gt;
+      &lt;th scope="col"&gt;Language&lt;/th&gt;
+      &lt;th scope="col"&gt;Updated&lt;/th&gt;
+      &lt;th scope="col"&gt;Source&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;{archiveRepos.map(...)}&lt;/tbody&gt;
+&lt;/table&gt;</pre>
+              <p style="font-size: 12px; color: #334155;">
+                <strong>Purpose:</strong> Organizes coursework repositories cleanly with <code>scope="col"</code> headers for screen-reader accessibility.
+              </p>
+            </div>
+
+            <div class="card">
+              <h3>3. Form Validator (<code>portfolioFilters.ts</code>)</h3>
+              <pre>const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+export function validateContactForm(input) {
+  const errors = {};
+  if (input.name.trim().length &lt; 2)
+    errors.name = 'Required';
+  if (!EMAIL_REGEX.test(input.email.trim()))
+    errors.email = 'Invalid email';
+  if (input.message.trim().length &lt; 10)
+    errors.message = 'Too short';
+  return { valid: !Object.keys(errors).length, errors };
+}</pre>
+              <p style="font-size: 12px; color: #334155;">
+                <strong>Purpose:</strong> Prevents invalid or blank submissions with immediate bilingual feedback before generating an email draft.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>Part-B · Own Source Code Analysis</span>
+          <span>Slide 7 / 10</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 8: PART-B SCREENSHOTS ==================== -->
+      <section class="slide">
+        <div class="slide-accent-bar"></div>
+        <div class="slide-header">
+          <div>
+            <p class="slide-kicker">Part-B · Live Evidence</p>
+            <h2 class="slide-title">Self-Taken Screenshots of All Five Pages</h2>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="shot-grid">
+            <div class="img-frame shot-top">
+              <img src="screenshots/01_home.png" alt="Home Page" />
+              <div class="img-cap">1. Home (/)</div>
+            </div>
+            <div class="img-frame shot-top">
+              <img src="screenshots/02_journey.png" alt="Journey Page" />
+              <div class="img-cap">2. Journey (/journey)</div>
+            </div>
+            <div class="img-frame shot-top">
+              <img src="screenshots/03_work_top.png" alt="Work Page" />
+              <div class="img-cap">3. Work (/work)</div>
+            </div>
+            <div class="img-frame shot-bottom">
+              <img src="screenshots/05_credentials_stack.png" alt="Credentials Page" />
+              <div class="img-cap">4. Credentials (/credentials) — Stack, Education &amp; Achievements</div>
+            </div>
+            <div class="img-frame shot-bottom">
+              <img src="screenshots/08_contact.png" alt="Contact Page" />
+              <div class="img-cap">5. Contact (/contact) — Direct Channels &amp; Validated Form</div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>Part-B · Visual Verification Across All Routes</span>
+          <span>Slide 8 / 10</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 9: PART-C FORM & TESTING ==================== -->
+      <section class="slide">
+        <div class="slide-accent-bar"></div>
+        <div class="slide-header">
+          <div>
+            <p class="slide-kicker">Part-C · Form &amp; Testing (1 Mark)</p>
+            <h2 class="slide-title">Contact Form Controls &amp; Cross-Browser Testing</h2>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="card">
+              <h3>All Required Contact Form Controls</h3>
+              <ul class="list" style="margin-bottom: 12px;">
+                <li><strong>Text Input:</strong> Visitor full name (min 2 chars validated).</li>
+                <li><strong>Email Input:</strong> Regex syntax check with instant error alerts.</li>
+                <li><strong>Dropdown (<code>&lt;select&gt;</code>):</strong> Inquiry Category selector.</li>
+                <li><strong>Radio Buttons:</strong> Preferred Reply (Email / WhatsApp / Phone).</li>
+                <li><strong>Checkbox:</strong> Option to include CV dossier &amp; availability.</li>
+                <li><strong>Textarea &amp; Submit:</strong> Message box + structured <code>mailto:</code> generator.</li>
+              </ul>
+              <span class="chip">Zero Console Errors</span>
+              <span class="chip">Mobile Tested (390px)</span>
+            </div>
+
+            <div class="card card-teal">
+              <h3>Browser Testing Observations</h3>
+              <table class="slide-table" style="background: #ffffff; margin-top: 6px;">
+                <tr>
+                  <th>Browser</th>
+                  <th>Observations</th>
+                </tr>
+                <tr>
+                  <td><strong>Google Chrome / Chromium</strong></td>
+                  <td>
+                    Tested at 1440×900 &amp; 390×844 across all 5 pages. Smooth blur panels, accurate typography, working project filters, and zero horizontal scroll.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Mozilla Firefox</strong></td>
+                  <td>
+                    Standards-compliant CSS Grid, Flexbox, <code>backdrop-filter</code>, native <code>&lt;select&gt;</code> and <code>&lt;fieldset&gt;</code> controls render cleanly without vendor hacks.
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>Part-C · Form Implementation &amp; Browser Observations</span>
+          <span>Slide 9 / 10</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 10: PROBLEMS, JUSTIFICATION, CONCLUSION ==================== -->
+      <section class="slide">
+        <div class="slide-accent-bar"></div>
+        <div class="slide-header">
+          <div>
+            <p class="slide-kicker">Part-C &amp; Wrap-Up</p>
+            <h2 class="slide-title">Problems Solved, Justification, Future Scope &amp; References</h2>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="card">
+              <h3>Two Problems Faced &amp; Solutions</h3>
+              <ul class="list">
+                <li><strong>1. Role Switcher Cursor Jump:</strong> Solved horizontal jitter between titles by overlapping them in a shared CSS <code>inline-grid</code> cell (<code>col-start-1 row-start-1</code>).</li>
+                <li><strong>2. Hidden Club Achievements:</strong> Moved <em>DIU Computer &amp; Programming Club</em> achievements from modal-only view into a visible <code>&lt;ul&gt;</code> block on Credentials.</li>
+              </ul>
+              <h3 style="margin-top: 10px;">Design &amp; Tag Justification</h3>
+              <p style="font-size: 12.6px; color: #334155;">
+                Used semantic landmarks (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code>), <code>&lt;ol&gt;</code> for chronological timelines, <code>&lt;ul&gt;</code> for points, <code>&lt;table scope="col"&gt;</code> for repositories, and <code>&lt;fieldset&gt;</code>/<code>&lt;legend&gt;</code> for accessible forms.
+              </p>
+            </div>
+
+            <div class="card card-teal">
+              <h3>Future Improvements &amp; References</h3>
+              <ul class="list">
+                <li>Add serverless backend API email delivery (Node.js / Resend) &amp; live GitHub REST API/AJAX repo metrics.</li>
+                <li>Expand automated Firefox &amp; WebKit regression tests.</li>
+              </ul>
+              <div style="border-top: 1px solid #99d8da; margin-top: 10px; padding-top: 10px; font-size: 12.3px;">
+                <p><strong>GitHub:</strong> https://github.com/Niazul11</p>
+                <p style="margin-top: 4px;"><strong>Live Site:</strong> https://niazulnaim.dev</p>
+                <p style="margin-top: 4px;"><strong>Deployed Apps:</strong> techpulse-sooty.vercel.app · threadflow-five.vercel.app</p>
+                <p style="margin-top: 10px; font-weight: 700; color: var(--teal-dark);">Thank You — Questions &amp; Discussion</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span>Md. Niazul Islam Naim · Conclusion &amp; References</span>
+          <span>Slide 10 / 10</span>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const counter = document.getElementById('counter');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const modeBtn = document.getElementById('modeBtn');
+      let current = 0;
+
+      function updateView() {
+        slides.forEach((s, idx) => s.classList.toggle('active-slide', idx === current));
+        counter.textContent = `${current + 1} / ${slides.length}`;
+      }
+
+      prevBtn.addEventListener('click', () => {
+        current = (current - 1 + slides.length) % slides.length;
+        updateView();
+        if (!document.body.classList.contains('present-mode')) {
+          slides[current].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+
+      nextBtn.addEventListener('click', () => {
+        current = (current + 1) % slides.length;
+        updateView();
+        if (!document.body.classList.contains('present-mode')) {
+          slides[current].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+
+      modeBtn.addEventListener('click', () => {
+        const active = document.body.classList.toggle('present-mode');
+        modeBtn.textContent = active ? 'Scroll All Slides' : 'Single-Slide View';
+        updateView();
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') nextBtn.click();
+        if (e.key === 'ArrowLeft' || e.key === 'PageUp') prevBtn.click();
+      });
+    </script>
+  </body>
+</html>
