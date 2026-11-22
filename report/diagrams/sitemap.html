@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Website Sitemap — Md. Niazul Islam Naim Portfolio</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: #ffffff;
+        color: #0f172a;
+        padding: 24px;
+        width: 1080px;
+      }
+      .canvas {
+        border: 2px solid #cbd5e1;
+        border-radius: 14px;
+        padding: 26px 28px;
+        background: #f8fafc;
+      }
+      .header {
+        text-align: center;
+        margin-bottom: 22px;
+      }
+      .header h1 {
+        font-size: 18px;
+        font-weight: 800;
+        color: #0f172a;
+      }
+      .header p {
+        font-size: 12px;
+        color: #475569;
+        margin-top: 4px;
+      }
+      .center-node {
+        width: 340px;
+        margin: 0 auto;
+        border: 2px solid #007e82;
+        background: #e6f6f6;
+        border-radius: 12px;
+        padding: 12px 16px;
+        text-align: center;
+      }
+      .center-node strong {
+        display: block;
+        font-size: 14px;
+        color: #0f172a;
+      }
+      .center-node span {
+        display: block;
+        font-size: 11px;
+        color: #007e82;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        margin-top: 3px;
+      }
+      .connector-v {
+        width: 2px;
+        height: 22px;
+        background: #475569;
+        margin: 0 auto;
+      }
+      .connector-bar {
+        width: 82%;
+        height: 2px;
+        background: #475569;
+        margin: 0 auto;
+      }
+      .pages-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 14px;
+        margin-top: 0;
+      }
+      .col-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .page-card {
+        width: 100%;
+        border: 1.5px solid #334155;
+        background: #ffffff;
+        border-radius: 10px;
+        padding: 12px 10px;
+        text-align: center;
+        min-height: 118px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .page-card.primary {
+        border-color: #007e82;
+        background: #f0fdfa;
+      }
+      .page-card .route {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 11px;
+        font-weight: 700;
+        color: #007e82;
+      }
+      .page-card h2 {
+        font-size: 13px;
+        font-weight: 800;
+        margin: 4px 0;
+        color: #0f172a;
+      }
+      .page-card p {
+        font-size: 10.5px;
+        line-height: 1.45;
+        color: #475569;
+      }
+      .sub-row {
+        margin-top: 20px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+      .aux-card {
+        border: 1.5px dashed #64748b;
+        border-radius: 10px;
+        background: #ffffff;
+        padding: 10px 14px;
+        text-align: center;
+      }
+      .aux-card strong {
+        display: block;
+        font-size: 12px;
+        color: #1e293b;
+      }
+      .aux-card span {
+        display: block;
+        font-size: 10.5px;
+        color: #475569;
+        margin-top: 3px;
+      }
+      .flow-banner {
+        margin-top: 18px;
+        border: 1.5px solid #cbd5e1;
+        background: #ffffff;
+        border-radius: 10px;
+        padding: 10px 14px;
+        text-align: center;
+        font-size: 11.5px;
+        font-weight: 600;
+        color: #334155;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="canvas">
+      <div class="header">
+        <h1>Portfolio Website Sitemap &amp; Navigation Hierarchy</h1>
+        <p>5 Linked Pages Connected via Sticky Header Navbar, Breadcrumbs, Footer &amp; Search Palette</p>
+      </div>
+
+      <div class="center-node">
+        <strong>Common Navigation Shell (Header &amp; Footer)</strong>
+        <span>Navbar: Search | Brand | About · Journey · Work · Credentials · Contact | EN/বাং | CV</span>
+      </div>
+
+      <div class="connector-v"></div>
+      <div class="connector-bar"></div>
+
+      <div class="pages-grid">
+        <div class="col-wrap">
+          <div class="connector-v"></div>
+          <div class="page-card primary">
+            <div>
+              <span class="route">/ (index)</span>
+              <h2>1. Home / About</h2>
+            </div>
+            <p>Hero intro, role switcher, portrait, 4 stats, 3 focus cards &amp; full overview.</p>
+          </div>
+        </div>
+
+        <div class="col-wrap">
+          <div class="connector-v"></div>
+          <div class="page-card">
+            <div>
+              <span class="route">/journey</span>
+              <h2>2. Journey</h2>
+            </div>
+            <p>2023–2026 Focus list (&lt;ul&gt;), Experience timeline (&lt;ol&gt;) &amp; next learning topics.</p>
+          </div>
+        </div>
+
+        <div class="col-wrap">
+          <div class="connector-v"></div>
+          <div class="page-card">
+            <div>
+              <span class="route">/work</span>
+              <h2>3. Work &amp; Projects</h2>
+            </div>
+            <p>Category tabs, 4 project cards, Live/GitHub links &amp; Repositories &lt;table&gt;.</p>
+          </div>
+        </div>
+
+        <div class="col-wrap">
+          <div class="connector-v"></div>
+          <div class="page-card">
+            <div>
+              <span class="route">/credentials</span>
+              <h2>4. Credentials</h2>
+            </div>
+            <p>Technical Stack, Education (&lt;ol&gt;), Certifications &amp; Achievements (&lt;ul&gt;).</p>
+          </div>
+        </div>
+
+        <div class="col-wrap">
+          <div class="connector-v"></div>
+          <div class="page-card">
+            <div>
+              <span class="route">/contact</span>
+              <h2>5. Contact</h2>
+            </div>
+            <p>Direct email/phone, social links &amp; validated multi-field inquiry &lt;form&gt;.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-row">
+        <div class="aux-card">
+          <strong>Interactive Modals</strong>
+          <span>Project Case-Study Modal (Read Time) · Certificate Viewer · Print CV Dossier</span>
+        </div>
+        <div class="aux-card">
+          <strong>Subpage Sequential Flow</strong>
+          <span>Breadcrumb (&lt;nav&gt;) &amp; Footer Links: Home → Journey → Work → Credentials → Contact → Home</span>
+        </div>
+        <div class="aux-card">
+          <strong>External Links (target="_blank")</strong>
+          <span>GitHub (Niazul11) · LinkedIn · WhatsApp · Live Vercel Deployments</span>
+        </div>
+      </div>
+
+      <div class="flow-banner">
+        Primary User Flow: Home (/) → Journey (/journey) → Work (/work) → Credentials (/credentials) → Contact (/contact)
+      </div>
+    </div>
+  </body>
+</html>
