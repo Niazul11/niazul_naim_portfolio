@@ -295,7 +295,7 @@ test('portfolio identity, live project screenshots, and certificate assets are c
   assert.equal(PROFILE.role, 'Full-Stack Developer');
   assert.equal(HERO_STATS.some((stat) => stat.id === 'cgpa'), false);
   const deployedProjects = PROJECTS.filter((project) => Boolean(project.liveUrl));
-  assert.equal(deployedProjects.length, 3);
+  assert.equal(deployedProjects.length, 4);
   for (const project of deployedProjects) {
     assert.ok(project.previewImage?.startsWith('/assets/projects/'));
   }

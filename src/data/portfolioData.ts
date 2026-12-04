@@ -120,7 +120,7 @@ export const HERO_STATS: StatMetric[] = [
   },
   {
     id: 'repositories',
-    numericTarget: 10,
+    numericTarget: 11,
     decimals: 0,
     suffix: '',
     label: 'Public Repositories',
@@ -250,28 +250,31 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Early Dengue Detection',
     subtitle: 'Symptom-Based Machine Learning Research',
     category: 'Research & ML',
-    year: 'Ongoing',
-    role: 'Undergraduate Researcher',
-    previewDomain: 'github.com/Niazul11',
+    year: '2026',
+    role: 'Undergraduate Researcher · Co-first author',
+    previewDomain: 'dengue-ml-website.vercel.app',
+    previewImage: '/assets/projects/dengue-ml-preview.png',
     summary:
-      'Symptom-based machine learning research analyzing reported patient symptom profiles to predict whether dengue infection is positive or negative.',
+      'Hospital-based study that uses patient symptoms to tell early whether a case is dengue positive or negative, with an open dataset of 1,018 patients and a live web tool.',
     problem:
-      'Early dengue symptoms frequently overlap with common viral fevers, delaying rapid triage when symptom combinations are evaluated manually without structured screening.',
+      'Early dengue symptoms frequently overlap with common viral fevers, and a lab test is not always close by, which delays diagnosis.',
     solution:
-      'Built a reproducible symptom-feature engineering and cross-validated binary classification pipeline that analyzes patient symptoms to predict dengue positive vs. negative outcomes.',
+      'Collected questionnaire answers from 1,018 patients at Dhaka Medical College Hospital with approval from the DIU Research Ethics Committee, published the data on Mendeley Data, and compared five machine learning models with a leakage-aware split.',
     architectureNote:
-      'Symptom-based preprocessing and cross-validated binary classifier evaluation tuned to distinguish dengue-positive cases from non-dengue viral fevers.',
-    stack: ['Python', 'Machine Learning', 'Symptom Analysis'],
+      'Python and scikit-learn pipeline; the trained neural network also runs in the browser on the project website.',
+    stack: ['Python', 'scikit-learn', 'XGBoost', 'LightGBM', 'JavaScript'],
     highlights: [
-      'Conducting ML research at Daffodil International University on symptom-based early dengue screening.',
-      'Analyzing reported symptoms—fever duration, headache, retro-orbital pain, rash, and myalgia—to classify dengue positive vs. negative cases.',
-      'Documenting reproducible symptom encoding, cross-validation splits, and binary evaluation metrics.',
+      'Interviewed 1,018 patients at the Dengue Ward of Dhaka Medical College Hospital (July to October 2026).',
+      'Published the dataset on Mendeley Data (doi.org/10.17632/t2h5528tc4.1).',
+      'The best models reached 98.99% accuracy and 99.15% recall on patients kept aside for testing.',
+      'Co-first author (equal contribution) of a journal paper on the study, under supervisor review.',
     ],
     challenges: [
       'Separating dengue-positive symptom signatures from seasonal viral fevers with overlapping fever and body-ache patterns.',
-      'Balancing binary classification recall (catching true positive cases early) against false-positive predictions on imbalanced symptom records.',
+      'Checking how much the results depend on answers that patients gave after already knowing their test result.',
     ],
-    githubUrl: 'https://github.com/Niazul11',
+    liveUrl: 'https://dengue-ml-website.vercel.app',
+    githubUrl: 'https://github.com/Niazul11/dengue-symptom-ml',
     featured: false,
   },
 ];
@@ -306,13 +309,13 @@ export const ARCHIVE_REPOS: ArchiveRepo[] = [
 export const JOURNEY_TIMELINE: JourneyItem[] = [
   {
     id: 'research-2026',
-    period: '2025 — Present',
+    period: '2026 — Present',
     type: 'research',
-    title: 'ML Researcher',
-    organization: 'Daffodil International University',
+    title: 'Undergraduate Researcher',
+    organization: 'Daffodil International University · Dhaka Medical College Hospital',
     summary:
-      'Researching symptom-based machine learning workflows to classify dengue positive vs. negative cases early.',
-    tags: ['Python', 'Supervised ML', 'Symptom Analysis'],
+      'Studying early dengue detection from patient symptoms: interviewed 1,018 patients, published an open dataset and compared five machine learning models.',
+    tags: ['Python', 'scikit-learn', 'Research'],
   },
   {
     id: 'fullstack-2026',
@@ -338,7 +341,7 @@ export const JOURNEY_TIMELINE: JourneyItem[] = [
     id: 'community-2023',
     period: '2023 — Present',
     type: 'community',
-    title: 'Active Member & Peer Mentor',
+    title: 'Active Member',
     organization: 'DIU Computer & Programming Club',
     summary:
       'Joining problem-solving sessions, software engineering workshops, and collaborative code reviews.',
