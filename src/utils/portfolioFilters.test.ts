@@ -142,14 +142,14 @@ test('ACHIEVEMENTS excludes Take Off Programming Contest finalist entry', () => 
   const serialized = JSON.stringify(ACHIEVEMENTS).toLowerCase();
   assert.equal(serialized.includes('take off'), false);
   assert.equal(serialized.includes('finalist'), false);
-  assert.equal(ACHIEVEMENTS.length, 1);
+  assert.equal(ACHIEVEMENTS.length, 0);
 });
 
 test('PROFILE, EDUCATION, HERO_STATS, and JOURNEY_TIMELINE match core factual metrics', () => {
   assert.equal(PROFILE.summary.includes('graduate'), true);
   assert.equal(EDUCATION[0].period, 'December 2026');
   assert.equal(HERO_STATS.length, 4);
-  assert.equal(JOURNEY_TIMELINE.length, 4);
+  assert.equal(JOURNEY_TIMELINE.length, 3);
   assert.equal(PROJECTS.filter((p) => p.featured).length, 2);
 });
 
