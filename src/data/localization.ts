@@ -777,12 +777,6 @@ export const LOCALIZED_PORTFOLIO: Record<AppLanguage, LocalizedContent> = {
           description:
             'সুশৃঙ্খল ফাইল অপারেশন, পারমিশন এবং ডিরেক্টরি ব্যবস্থাপনার জন্য Bash-চালিত অপারেটিং সিস্টেম ইউটিলিটি।',
         },
-        {
-          ...ARCHIVE_REPOS[2],
-          updatedAt: '২০২৪',
-          description:
-            'ফ্যাব্রিক, সরবরাহকারী ও স্বয়ংক্রিয় অর্ডার হিসাব ট্র্যাক করার জন্য অবজেক্ট-ওরিয়েন্টেড গার্মেন্টস ইনভেন্টরি অ্যাপ্লিকেশন।',
-        },
       ],
     },
     credentials: {
