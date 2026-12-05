@@ -103,7 +103,7 @@ export const PROFILE = {
   cvPdfPath: '/assets/docs/Md_Niazul_Islam_Naim_CV.pdf',
   cvDownloadName: 'Md_Niazul_Islam_Naim_CV.pdf',
   headlineTagline:
-    'Building clean, reliable web applications using React, TypeScript, Node.js, PostgreSQL, Firebase, and Three.js.',
+    'Building clean, reliable web applications using React, TypeScript, Node.js, Express.js, PostgreSQL, and Three.js.',
   summary:
     'Computer Science & Engineering graduate from Daffodil International University building React, TypeScript, and Node.js applications.',
   aboutExtended:
@@ -160,18 +160,18 @@ export const PROJECTS: ProjectItem[] = [
     problem:
       'Small electronics sellers need a simple online shop that customers can use on a phone, with accounts, saved items and order history.',
     solution:
-      'Built a React and TypeScript storefront on Firebase: email sign-in, a wishlist per user, checkout with delivery charge by area, and a live list of each customer’s orders.',
+      'Built a React storefront with its own Express.js API and PostgreSQL database: email sign-in, a wishlist per user, checkout with delivery charge by area, and each customer’s order history.',
     architectureNote:
-      'React + TypeScript frontend talking directly to Firebase Authentication and Cloud Firestore. Firestore security rules make sure customers can only read their own wishlist and orders.',
-    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Firebase Auth', 'Firestore', 'Vite'],
+      'React + TypeScript frontend calling an Express.js REST API on PostgreSQL. Login uses bcrypt and JWT, and every wishlist and order query is limited to the signed-in customer.',
+    stack: ['React', 'TypeScript', 'Node.js', 'Express.js', 'PostgreSQL', 'JWT', 'Tailwind CSS'],
     highlights: [
       'Product search, category tabs, brand and price filters, sorting and a product page with specifications.',
       'Cart saved in the browser, wishlist saved to the user’s account, and checkout with ৳80 / ৳150 delivery charge and cash on delivery.',
-      'Firestore security rules so each customer can only see their own wishlist and orders.',
+      'Order prices come from the database, and stock is checked and reduced inside one transaction.',
     ],
     challenges: [
-      'Keeping the store usable when Firebase is not configured, by falling back to sample products.',
-      'Writing security rules that let customers create orders but never read or change someone else’s.',
+      'Stopping two customers from buying the last item at the same time, using a single SQL update that only succeeds when stock is left.',
+      'Working out prices on the server instead of trusting the browser, so nobody can change a price before ordering.',
     ],
     liveUrl: 'https://techpulse-sooty.vercel.app',
     githubUrl: 'https://github.com/Niazul11/techpulse',
@@ -324,8 +324,8 @@ export const JOURNEY_TIMELINE: JourneyItem[] = [
     title: 'Full-Stack Web Developer',
     organization: 'TECHPULSE & ThreadFlow',
     summary:
-      'Built full-stack React and TypeScript web applications backed by Node.js, Express.js, PostgreSQL and Firebase.',
-    tags: ['React', 'TypeScript', 'PostgreSQL', 'Firebase'],
+      'Built full-stack React and TypeScript web applications backed by Node.js, Express.js and PostgreSQL.',
+    tags: ['React', 'TypeScript', 'Node.js', 'PostgreSQL'],
   },
   {
     id: 'webgl-2026',
@@ -451,13 +451,12 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     category: 'Backend & Persistence',
     iconKey: 'database',
-    items: ['Node.js', 'Express.js', 'PostgreSQL', 'MySQL', 'Firebase / Firestore'],
+    items: ['Node.js', 'Express.js', 'REST APIs', 'PostgreSQL'],
     detailedItems: [
       { name: 'Node.js', level: 'Intermediate', context: 'REST services & tooling' },
       { name: 'Express.js', level: 'Intermediate', context: 'API routing, JWT & RBAC middleware' },
       { name: 'PostgreSQL', level: 'Intermediate', context: 'Normalized transactional models' },
-      { name: 'Firebase / Firestore', level: 'Intermediate', context: 'Auth & realtime collections' },
-      { name: 'MySQL', level: 'Intermediate', context: 'Structured relational coursework' },
+      { name: 'REST APIs', level: 'Intermediate', context: 'JSON APIs with JWT login' },
     ],
   },
   {
