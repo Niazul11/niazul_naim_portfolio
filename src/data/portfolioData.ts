@@ -105,7 +105,7 @@ export const PROFILE = {
   headlineTagline:
     'Building clean, reliable web applications using React, TypeScript, Node.js, PostgreSQL, Firebase, and Three.js.',
   summary:
-    'Computer Science & Engineering final-year student at Daffodil International University building React, TypeScript, and Node.js applications.',
+    'Computer Science & Engineering graduate from Daffodil International University building React, TypeScript, and Node.js applications.',
   aboutExtended:
     'Work includes full-stack web platforms, garment export management systems, Three.js 3D simulations, and symptom-based dengue ML research.',
 };
@@ -138,7 +138,7 @@ export const HERO_STATS: StatMetric[] = [
     decimals: 0,
     suffix: '',
     prefix: 'Dec ',
-    label: 'Graduating',
+    label: 'Graduated',
     staticDisplay: 'Dec 2026',
   },
 ];
@@ -361,9 +361,9 @@ export const EDUCATION: EducationItem[] = [
     degree: 'Bachelor of Science in Computer Science and Engineering',
     institution: 'Daffodil International University',
     boardOrLocation: 'Dhaka, Bangladesh',
-    period: 'Expected December 2026',
-    metricLabel: 'Focus',
-    metricValue: 'Final Year · CSE',
+    period: 'December 2026',
+    metricLabel: 'CGPA',
+    metricValue: '3.63 / 4.00',
     description:
       'Core coursework in Data Structures, Algorithms, DBMS, Operating Systems, Software Engineering, Computer Graphics, and Machine Learning.',
   },

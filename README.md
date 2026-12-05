@@ -8,7 +8,7 @@
 
 **[Live Portfolio](https://niazulnaimportfolio.vercel.app/)** · [Highlights](#highlights) · [Featured Work](#featured-work) · [Technology Stack](#technology-stack) · [Local Development](#local-development)
 
-A responsive, accessible developer portfolio for **Md. Niazul Islam Naim**, a Full-Stack Developer and final-year Computer Science and Engineering student at Daffodil International University.
+A responsive, accessible developer portfolio for **Md. Niazul Islam Naim**, a Full-Stack Developer and Computer Science and Engineering graduate of Daffodil International University.
 
 The portfolio presents selected engineering projects, research work, education, certifications, technical skills, and professional contact information in a polished single-page experience with dedicated routes.
 

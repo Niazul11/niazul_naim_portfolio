@@ -146,8 +146,8 @@ test('ACHIEVEMENTS excludes Take Off Programming Contest finalist entry', () => 
 });
 
 test('PROFILE, EDUCATION, HERO_STATS, and JOURNEY_TIMELINE match core factual metrics', () => {
-  assert.equal(PROFILE.summary.includes('final-year'), true);
-  assert.equal(EDUCATION[0].period, 'Expected December 2026');
+  assert.equal(PROFILE.summary.includes('graduate'), true);
+  assert.equal(EDUCATION[0].period, 'December 2026');
   assert.equal(HERO_STATS.length, 4);
   assert.equal(JOURNEY_TIMELINE.length, 4);
   assert.equal(PROJECTS.filter((p) => p.featured).length, 2);

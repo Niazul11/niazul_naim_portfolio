@@ -537,7 +537,7 @@ export const LOCALIZED_PORTFOLIO: Record<AppLanguage, LocalizedContent> = {
         headlineTagline:
           'React, TypeScript, Node.js, PostgreSQL, Firebase ও Three.js দিয়ে পরিচ্ছন্ন ও নির্ভরযোগ্য ওয়েব অ্যাপ্লিকেশন নির্মাণ।',
         summary:
-          'ড্যাফোডিল ইন্টারন্যাশনাল ইউনিভার্সিটির সিএসই শেষ বর্ষের শিক্ষার্থী — React, TypeScript ও Node.js অ্যাপ্লিকেশন নির্মাণে অভিজ্ঞ।',
+          'ড্যাফোডিল ইন্টারন্যাশনাল ইউনিভার্সিটি থেকে সিএসই গ্র্যাজুয়েট — React, TypeScript ও Node.js অ্যাপ্লিকেশন নির্মাণে অভিজ্ঞ।',
         aboutExtended:
           'ফুল-স্ট্যাক ওয়েব প্ল্যাটফর্ম, গার্মেন্টস এক্সপোর্ট সিস্টেম, Three.js থ্রিডি সিমুলেশন এবং ডেঙ্গু এমএল গবেষণায় কাজ করছি।',
       },
@@ -569,7 +569,7 @@ export const LOCALIZED_PORTFOLIO: Record<AppLanguage, LocalizedContent> = {
           decimals: 0,
           suffix: '',
           prefix: 'ডিসে ',
-          label: 'সম্ভাব্য স্নাতক',
+          label: 'স্নাতক সম্পন্ন',
           staticDisplay: 'ডিসে ২০২৬',
         },
       ],
@@ -828,9 +828,9 @@ export const LOCALIZED_PORTFOLIO: Record<AppLanguage, LocalizedContent> = {
           degree: 'ব্যাচেলর অব সায়েন্স ইন কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং',
           institution: 'ড্যাফোডিল ইন্টারন্যাশনাল ইউনিভার্সিটি',
           boardOrLocation: 'ঢাকা, বাংলাদেশ',
-          period: 'সম্ভাব্য ডিসেম্বর ২০২৬',
-          metricLabel: 'ধরন',
-          metricValue: 'শেষ বর্ষ · সিএসই',
+          period: 'ডিসেম্বর ২০২৬',
+          metricLabel: 'সিজিপিএ',
+          metricValue: '৩.৬৩ / ৪.০০',
           description:
             'ডেটা স্ট্রাকচার, অ্যালগরিদম, ডিবিএমএস, অপারেটিং সিস্টেম, সফটওয়্যার ইঞ্জিনিয়ারিং, কম্পিউটার গ্রাফিক্স এবং মেশিন লার্নিং কোর্সওয়ার্ক।',
         },
