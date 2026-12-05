@@ -103,7 +103,7 @@ export const PROFILE = {
   cvPdfPath: '/assets/docs/Md_Niazul_Islam_Naim_CV.pdf',
   cvDownloadName: 'Md_Niazul_Islam_Naim_CV.pdf',
   headlineTagline:
-    'Building clean, reliable web applications using React, TypeScript, Node.js, PostgreSQL, Prisma, Firebase, and Three.js.',
+    'Building clean, reliable web applications using React, TypeScript, Node.js, PostgreSQL, Firebase, and Three.js.',
   summary:
     'Computer Science & Engineering graduate from Daffodil International University building React, TypeScript, and Node.js applications.',
   aboutExtended:
@@ -156,22 +156,22 @@ export const PROJECTS: ProjectItem[] = [
     previewDomain: 'techpulse-sooty.vercel.app',
     previewImage: '/assets/projects/techpulse-preview.png',
     summary:
-      'A responsive electronics storefront engineered for fast discovery, multi-criteria filtering, side-by-side specification comparison, and synchronized user accounts.',
+      'An online electronics shop for Bangladesh where customers browse products, keep a cart and wishlist, and place cash-on-delivery orders.',
     problem:
-      'Shoppers comparing laptops, audio gear, and accessories often struggle with cluttered filter panels and slow page reloads before reaching checkout.',
+      'Small electronics sellers need a simple online shop that customers can use on a phone, with accounts, saved items and order history.',
     solution:
-      'Built a fast React + TypeScript storefront with instant faceted filtering, side-by-side spec comparison matrices, and dual Firebase/PostgreSQL persistence.',
+      'Built a React and TypeScript storefront on Firebase: email sign-in, a wishlist per user, checkout with delivery charge by area, and a live list of each customer’s orders.',
     architectureNote:
-      'Combines a React + TypeScript storefront with Express.js REST services, PostgreSQL/Prisma relational modeling, and Firebase Authentication & Cloud Firestore.',
-    stack: ['React', 'TypeScript', 'Node.js', 'Express.js', 'PostgreSQL', 'Prisma', 'Firebase Auth', 'Firestore'],
+      'React + TypeScript frontend talking directly to Firebase Authentication and Cloud Firestore. Firestore security rules make sure customers can only read their own wishlist and orders.',
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Firebase Auth', 'Firestore', 'Vite'],
     highlights: [
-      'Built responsive product search, multi-facet filtering, dynamic sorting, side-by-side product comparison, cart, wishlist, and checkout workflows.',
-      'Implemented Firebase Authentication and Cloud Firestore for user accounts, product catalog persistence, saved wishlists, and order tracking.',
-      'Structured backend API endpoints with Express.js, PostgreSQL, and Prisma ORM for transactional consistency.',
+      'Product search, category tabs, brand and price filters, sorting and a product page with specifications.',
+      'Cart saved in the browser, wishlist saved to the user’s account, and checkout with ৳80 / ৳150 delivery charge and cash on delivery.',
+      'Firestore security rules so each customer can only see their own wishlist and orders.',
     ],
     challenges: [
-      'Synchronizing optimistic client cart & wishlist state seamlessly with Firestore and relational order records.',
-      'Designing compact multi-product specification tables that remain readable across 360px mobile screens.',
+      'Keeping the store usable when Firebase is not configured, by falling back to sample products.',
+      'Writing security rules that let customers create orders but never read or change someone else’s.',
     ],
     liveUrl: 'https://techpulse-sooty.vercel.app',
     githubUrl: 'https://github.com/Niazul11/techpulse',
@@ -189,22 +189,22 @@ export const PROJECTS: ProjectItem[] = [
     previewDomain: 'threadflow-five.vercel.app',
     previewImage: '/assets/projects/threadflow-preview.png',
     summary:
-      'An integrated operations platform uniting buyer purchase orders, floor production tracking, fabric inventory, quality control, and export logistics.',
+      'A web app for a garment export factory that follows each buyer order from booking to shipment: production output, quality checks and shipped quantities.',
     problem:
-      'Export-oriented garment teams frequently rely on disconnected spreadsheets across merchandising, cutting floor tracking, QC, and shipment dispatch.',
+      'Factory teams often track orders, daily sewing output and QC results in separate spreadsheets, so it is hard to see which orders are running late.',
     solution:
-      'Engineered a unified role-based operations platform connecting purchase orders directly to floor batches, inventory reservations, and export readiness.',
+      'Built one place where merchandisers book orders, the production team logs daily output and inspections, and everyone sees each order’s stage and delivery risk.',
     architectureNote:
-      'Role-gated operational dashboard backed by JWT authentication, strict RBAC permissions, REST APIs, PostgreSQL/Prisma, and Firestore synchronization.',
-    stack: ['React', 'TypeScript', 'PostgreSQL', 'Prisma', 'JWT', 'RBAC', 'Firebase', 'Firestore'],
+      'React frontend with an Express.js REST API and PostgreSQL. Login uses JWT, and each route checks the user’s role (admin, merchandiser or production) before it runs.',
+    stack: ['React', 'TypeScript', 'Node.js', 'Express.js', 'PostgreSQL', 'JWT', 'Tailwind CSS'],
     highlights: [
-      'Architected full-stack operational modules spanning buyer orders, production scheduling, raw inventory, quality inspections, and shipment dispatch.',
-      'Implemented JWT authentication, role-based access control, and structured REST APIs backed by PostgreSQL and Prisma.',
-      'Designed clear operational views tailored for export coordinators and factory floor supervisors.',
+      'Orders, buyers, daily sewing output, quality inspections and shipment, with each order’s stage worked out from its quantities.',
+      'Dashboard with open orders, order value, late orders and shipments due in the next 30 days.',
+      'JWT login with three roles: admin, merchandiser and production.',
     ],
     challenges: [
-      'Enforcing granular RBAC gates across merchandising, QC, and dispatch endpoints without duplicating UI logic.',
-      'Modeling multi-stage garment lot quantities so defective units trigger immediate inventory reconciliation.',
+      'Making sure a shipment can never exceed the pieces that passed quality check.',
+      'Keeping the API small and readable with plain SQL queries instead of a heavy framework.',
     ],
     liveUrl: 'https://threadflow-five.vercel.app',
     githubUrl: 'https://github.com/Niazul11/threadflow',
@@ -324,8 +324,8 @@ export const JOURNEY_TIMELINE: JourneyItem[] = [
     title: 'Full-Stack Web Developer',
     organization: 'TECHPULSE & ThreadFlow',
     summary:
-      'Built production React and TypeScript web applications backed by Node.js, PostgreSQL, Prisma, and Firebase.',
-    tags: ['React', 'TypeScript', 'PostgreSQL', 'Prisma'],
+      'Built full-stack React and TypeScript web applications backed by Node.js, Express.js, PostgreSQL and Firebase.',
+    tags: ['React', 'TypeScript', 'PostgreSQL', 'Firebase'],
   },
   {
     id: 'webgl-2026',
@@ -451,12 +451,11 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     category: 'Backend & Persistence',
     iconKey: 'database',
-    items: ['Node.js', 'Express.js', 'PostgreSQL', 'MySQL', 'Prisma', 'Firebase / Firestore'],
+    items: ['Node.js', 'Express.js', 'PostgreSQL', 'MySQL', 'Firebase / Firestore'],
     detailedItems: [
       { name: 'Node.js', level: 'Intermediate', context: 'REST services & tooling' },
       { name: 'Express.js', level: 'Intermediate', context: 'API routing, JWT & RBAC middleware' },
       { name: 'PostgreSQL', level: 'Intermediate', context: 'Normalized transactional models' },
-      { name: 'Prisma', level: 'Intermediate', context: 'Type-safe ORM & migrations' },
       { name: 'Firebase / Firestore', level: 'Intermediate', context: 'Auth & realtime collections' },
       { name: 'MySQL', level: 'Intermediate', context: 'Structured relational coursework' },
     ],
