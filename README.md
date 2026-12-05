@@ -53,7 +53,7 @@ This site itself is built with the libraries below.
 
 - **Languages:** JavaScript, TypeScript, Python, SQL, C++
 - **Front end:** React, HTML, CSS, Tailwind CSS
-- **Back end and database:** Node.js, Express.js, REST APIs, JWT, PostgreSQL
+- **Back end and database:** Node.js, Express.js, REST APIs, JWT, PostgreSQL, MySQL
 - **Machine learning:** scikit-learn, pandas, NumPy
 - **Tools:** Git, GitHub, Vercel
 
