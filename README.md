@@ -8,7 +8,7 @@
 
 **[Live Portfolio](https://niazulnaimportfolio.vercel.app/)** · [Highlights](#highlights) · [Featured Work](#featured-work) · [Technology Stack](#technology-stack) · [Local Development](#local-development)
 
-A responsive, accessible developer portfolio for **Md. Niazul Islam Naim**, a Full-Stack Developer and final-year Computer Science and Engineering student at Daffodil International University.
+A responsive, accessible portfolio for **Md. Niazul Islam Naim**, a final-year Computer Science and Engineering student at Daffodil International University who builds web applications and works on machine learning research.
 
 The portfolio presents selected engineering projects, research work, education, certifications, technical skills, and professional contact information in a polished single-page experience with dedicated routes.
 
@@ -31,12 +31,14 @@ The portfolio presents selected engineering projects, research work, education, 
 
 | Project | Category | Technology |
 |---|---|---|
-| [TECHPULSE](https://techpulse-sooty.vercel.app) | Electronics e-commerce | React, TypeScript, Node.js, PostgreSQL, Prisma, Firebase |
-| [ThreadFlow](https://threadflow-five.vercel.app) | Garment operations and export management | React, TypeScript, PostgreSQL, Prisma, JWT, RBAC, Firebase |
-| [Drop-Tower Telemetry Lab](https://drop-tower-telemetry-lab.vercel.app) | 3D physics and telemetry simulation | React, TypeScript, Three.js, WebGL |
-| [Early Dengue Detection](https://github.com/Niazul11) | Machine learning research | Python, supervised ML, symptom analysis |
+| [ThreadFlow](https://threadflow-five.vercel.app) | Garment order, production and shipment tracking | React, TypeScript, Node.js, Express, PostgreSQL, JWT |
+| [TechPulse](https://techpulse-sooty.vercel.app) | Electronics shop with cart, wishlist and checkout | React, TypeScript, Node.js, Express, PostgreSQL, JWT |
+| [Early Dengue Detection](https://dengue-ml-website.vercel.app) | Machine learning research with an open dataset | Python, scikit-learn, pandas, JavaScript |
+| [Drop-Tower Telemetry Lab](https://drop-tower-telemetry-lab.vercel.app) | 3D physics simulation | React, TypeScript, Three.js |
 
 ## Technology Stack
+
+This site itself is built with the libraries below.
 
 ### Application
 
@@ -47,24 +49,13 @@ The portfolio presents selected engineering projects, research work, education, 
 - Motion
 - Lucide React
 
-### Backend and Data
+### Skills shown on the site
 
-- Node.js
-- Express.js
-- PostgreSQL
-- MySQL
-- Prisma
-- Firebase Authentication
-- Cloud Firestore
-- JWT and role-based access control
-
-### Engineering and Deployment
-
-- Git and GitHub
-- Vercel
-- Three.js and WebGL
-- Python and machine learning
-- C++, OpenGL, Java, and SQL
+- **Languages:** JavaScript, TypeScript, Python, SQL, C++
+- **Front end:** React, HTML, CSS, Tailwind CSS
+- **Back end and database:** Node.js, Express.js, REST APIs, JWT, PostgreSQL
+- **Machine learning:** scikit-learn, pandas, NumPy
+- **Tools:** Git, GitHub, Vercel
 
 ## Project Structure
 
