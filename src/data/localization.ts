@@ -295,7 +295,7 @@ export const LOCALIZED_PORTFOLIO: Record<AppLanguage, LocalizedContent> = {
           id: 'fullstack',
           label: 'Backend',
           title: 'Full-Stack Systems',
-          detail: 'REST APIs and databases built with Node.js, PostgreSQL, and Firebase.',
+          detail: 'REST APIs and databases built with Node.js, Express.js, and PostgreSQL.',
         },
         {
           id: 'simulation',
@@ -535,7 +535,7 @@ export const LOCALIZED_PORTFOLIO: Record<AppLanguage, LocalizedContent> = {
         discipline: 'কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং',
         location: 'ঢাকা, বাংলাদেশ',
         headlineTagline:
-          'React, TypeScript, Node.js, PostgreSQL, Firebase ও Three.js দিয়ে পরিচ্ছন্ন ও নির্ভরযোগ্য ওয়েব অ্যাপ্লিকেশন নির্মাণ।',
+          'React, TypeScript, Node.js, Express.js, PostgreSQL ও Three.js দিয়ে পরিচ্ছন্ন ও নির্ভরযোগ্য ওয়েব অ্যাপ্লিকেশন নির্মাণ।',
         summary:
           'ড্যাফোডিল ইন্টারন্যাশনাল ইউনিভার্সিটির সিএসই শেষ বর্ষের শিক্ষার্থী — React, TypeScript ও Node.js অ্যাপ্লিকেশন নির্মাণে অভিজ্ঞ।',
         aboutExtended:
@@ -584,7 +584,7 @@ export const LOCALIZED_PORTFOLIO: Record<AppLanguage, LocalizedContent> = {
           id: 'fullstack',
           label: 'ব্যাকএন্ড ও ডেটা',
           title: 'ফুল-স্ট্যাক সিস্টেমস',
-          detail: 'Node.js, PostgreSQL ও Firebase ভিত্তিক নির্ভরযোগ্য এপিআই ও ডেটাবেজ।',
+          detail: 'Node.js, Express.js ও PostgreSQL ভিত্তিক নির্ভরযোগ্য এপিআই ও ডেটাবেজ।',
         },
         {
           id: 'simulation',
@@ -621,8 +621,8 @@ export const LOCALIZED_PORTFOLIO: Record<AppLanguage, LocalizedContent> = {
           title: 'ফুল-স্ট্যাক ওয়েব ডেভেলপার',
           organization: 'TECHPULSE ও ThreadFlow',
           summary:
-            'React, TypeScript, Node.js, Express.js, PostgreSQL ও Firebase দিয়ে পূর্ণাঙ্গ ওয়েব অ্যাপ্লিকেশন তৈরি করেছি।',
-          tags: ['React', 'TypeScript', 'PostgreSQL', 'Firebase'],
+            'React, TypeScript, Node.js, Express.js ও PostgreSQL দিয়ে পূর্ণাঙ্গ ওয়েব অ্যাপ্লিকেশন তৈরি করেছি।',
+          tags: ['React', 'TypeScript', 'Node.js', 'PostgreSQL'],
         },
         {
           ...JOURNEY_TIMELINE[2],
@@ -684,17 +684,17 @@ export const LOCALIZED_PORTFOLIO: Record<AppLanguage, LocalizedContent> = {
           problem:
             'ছোট ইলেকট্রনিক্স বিক্রেতাদের এমন একটি সহজ অনলাইন শপ দরকার, যা মোবাইলে চলে এবং যেখানে অ্যাকাউন্ট, সেভ করা পণ্য ও অর্ডারের তালিকা থাকে।',
           solution:
-            'Firebase-এর ওপর React ও TypeScript দিয়ে স্টোর তৈরি করেছি: ইমেইল সাইন-ইন, প্রতিটি ইউজারের উইশলিস্ট, এলাকাভিত্তিক ডেলিভারি চার্জসহ চেকআউট এবং অর্ডারের লাইভ তালিকা।',
+            'নিজস্ব Express.js API ও PostgreSQL ডেটাবেজসহ React স্টোর তৈরি করেছি: ইমেইল সাইন-ইন, প্রতিটি ইউজারের উইশলিস্ট, এলাকাভিত্তিক ডেলিভারি চার্জসহ চেকআউট এবং অর্ডারের ইতিহাস।',
           architectureNote:
-            'React ও TypeScript ফ্রন্টএন্ড সরাসরি Firebase Authentication ও Cloud Firestore ব্যবহার করে। Firestore সিকিউরিটি রুলস নিশ্চিত করে যে প্রত্যেক ক্রেতা শুধু নিজের উইশলিস্ট ও অর্ডার দেখতে পারেন।',
+            'React ও TypeScript ফ্রন্টএন্ড PostgreSQL-এর ওপর তৈরি Express.js REST API ব্যবহার করে। লগইনে bcrypt ও JWT, আর প্রতিটি উইশলিস্ট ও অর্ডার কুয়েরি শুধু সাইন-ইন করা ক্রেতার ডেটা দেখায়।',
           highlights: [
             'পণ্য সার্চ, ক্যাটাগরি, ব্র্যান্ড ও দামের ফিল্টার, সর্টিং এবং স্পেসিফিকেশনসহ প্রোডাক্ট পেজ।',
             'ব্রাউজারে সেভ থাকা কার্ট, অ্যাকাউন্টে সেভ থাকা উইশলিস্ট, এবং ৳৮০ / ৳১৫০ ডেলিভারি চার্জ ও ক্যাশ অন ডেলিভারিসহ চেকআউট।',
-            'Firestore সিকিউরিটি রুলস, যাতে প্রত্যেক ক্রেতা শুধু নিজের উইশলিস্ট ও অর্ডার দেখতে পারেন।',
+            'অর্ডারের দাম ডেটাবেজ থেকে নেওয়া হয়, এবং স্টক একটি ট্রানজ্যাকশনের ভেতরে যাচাই ও কমানো হয়।',
           ],
           challenges: [
-            'Firebase সেটআপ না থাকলেও নমুনা পণ্য দেখিয়ে স্টোর চালু রাখা।',
-            'এমন সিকিউরিটি রুলস লেখা, যাতে ক্রেতা অর্ডার তৈরি করতে পারেন কিন্তু অন্যের অর্ডার দেখতে বা বদলাতে না পারেন।',
+            'একটি SQL আপডেট দিয়ে নিশ্চিত করা, যাতে দুজন ক্রেতা একসাথে শেষ পণ্যটি কিনতে না পারেন।',
+            'দাম ব্রাউজার থেকে না নিয়ে সার্ভারে হিসাব করা, যাতে কেউ দাম বদলে অর্ডার দিতে না পারেন।',
           ],
         },
         {
