@@ -329,16 +329,6 @@ export const JOURNEY_TIMELINE: JourneyItem[] = [
       'Created interactive Three.js WebGL physics simulations and OpenGL scenes with live kinematic readouts.',
     tags: ['Three.js', 'WebGL', 'C++ / OpenGL'],
   },
-  {
-    id: 'community-2023',
-    period: '2023 — Present',
-    type: 'community',
-    title: 'Active Member',
-    organization: 'DIU Computer & Programming Club',
-    summary:
-      'Joining problem-solving sessions, software engineering workshops, and collaborative code reviews.',
-    tags: ['Problem Solving', 'Workshops', 'Teamwork'],
-  },
 ];
 
 export const CURRENTLY_LEARNING: string[] = [
@@ -466,15 +456,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
 ];
 
-export const ACHIEVEMENTS = [
-  {
-    title: 'Active Member',
-    organization: 'DIU Computer & Programming Club (DIU CPC)',
-    detail:
-      'Collaborating with peers across algorithmic training, software engineering workshops, and tech events.',
-    year: '2023 — Present',
-  },
-];
+export const ACHIEVEMENTS: { title: string; organization: string; detail: string; year: string }[] = [];
 
 export const SPOKEN_LANGUAGES = [
   { language: 'Bangla', proficiency: 'Native' },

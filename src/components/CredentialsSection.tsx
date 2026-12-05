@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import {
   Award,
   Code2,
@@ -10,30 +10,30 @@ import {
   Layout,
   Wrench,
   X,
-} from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
-import { getLocalizedPortfolio, type AppLanguage } from '../data/localization';
-import type { CertificationItem } from '../data/portfolioData';
-import { useFocusTrap } from '../hooks/useFocusTrap';
-import { useGlassSpotlight } from '../hooks/useGlassSpotlight';
-import { useScrollReveal } from '../hooks/useScrollReveal';
+} from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import { getLocalizedPortfolio, type AppLanguage } from "../data/localization";
+import type { CertificationItem } from "../data/portfolioData";
+import { useFocusTrap } from "../hooks/useFocusTrap";
+import { useGlassSpotlight } from "../hooks/useGlassSpotlight";
+import { useScrollReveal } from "../hooks/useScrollReveal";
 import {
   ENTRY_VIEWPORT,
   SECTION_HEADER_INITIAL,
   SECTION_HEADER_VISIBLE,
   getStaggerTransition,
-} from '../utils/motionPresets';
-import { getSkillProficiencyDots } from '../utils/portfolioFilters';
+} from "../utils/motionPresets";
+import { getSkillProficiencyDots } from "../utils/portfolioFilters";
 import {
   getGlassSurfaceClass,
   getSegmentedContainerClass,
   getSegmentedOptionClass,
-} from '../utils/uiClasses';
-import { IssuerMark } from './BrandLogo';
+} from "../utils/uiClasses";
+import { IssuerMark } from "./BrandLogo";
 
-type CredentialTab = 'stack' | 'education' | 'certifications';
+type CredentialTab = "stack" | "education" | "certifications";
 
-const TABS: CredentialTab[] = ['stack', 'education', 'certifications'];
+const TABS: CredentialTab[] = ["stack", "education", "certifications"];
 
 interface CredentialsSectionProps {
   language: AppLanguage;
@@ -46,8 +46,10 @@ export function CredentialsSection({
   onOpenCv,
   asPage = false,
 }: CredentialsSectionProps) {
-  const [activeTab, setActiveTab] = useState<CredentialTab>('stack');
-  const [selectedCert, setSelectedCert] = useState<CertificationItem | null>(null);
+  const [activeTab, setActiveTab] = useState<CredentialTab>("stack");
+  const [selectedCert, setSelectedCert] = useState<CertificationItem | null>(
+    null,
+  );
   const certDialogRef = useRef<HTMLDivElement>(null);
 
   const { credentials } = getLocalizedPortfolio(language);
@@ -57,37 +59,51 @@ export function CredentialsSection({
   useEffect(() => {
     if (!selectedCert) return;
     const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = prevOverflow;
     };
   }, [selectedCert]);
 
-  useFocusTrap(certDialogRef, Boolean(selectedCert), () => setSelectedCert(null));
+  useFocusTrap(certDialogRef, Boolean(selectedCert), () =>
+    setSelectedCert(null),
+  );
 
   const categoryIcons = {
     code: <Code2 className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />,
-    layout: <Layout className="h-4 w-4 text-[var(--highlight)]" aria-hidden="true" />,
-    database: <Database className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />,
-    wrench: <Wrench className="h-4 w-4 text-[var(--highlight)]" aria-hidden="true" />,
+    layout: (
+      <Layout className="h-4 w-4 text-[var(--highlight)]" aria-hidden="true" />
+    ),
+    database: (
+      <Database className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+    ),
+    wrench: (
+      <Wrench className="h-4 w-4 text-[var(--highlight)]" aria-hidden="true" />
+    ),
   };
 
-  const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+  const handleTabKeyDown = (
+    event: KeyboardEvent<HTMLButtonElement>,
+    index: number,
+  ) => {
     let nextIndex = index;
-    if (event.key === 'ArrowRight') {
+    if (event.key === "ArrowRight") {
       nextIndex = (index + 1) % TABS.length;
-    } else if (event.key === 'ArrowLeft') {
+    } else if (event.key === "ArrowLeft") {
       nextIndex = (index - 1 + TABS.length) % TABS.length;
-    } else if (event.key === 'Home') {
+    } else if (event.key === "Home") {
       nextIndex = 0;
-    } else if (event.key === 'End') {
+    } else if (event.key === "End") {
       nextIndex = TABS.length - 1;
     } else {
       return;
     }
     event.preventDefault();
     setActiveTab(TABS[nextIndex]);
-    const buttons = event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]');
+    const buttons =
+      event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>(
+        '[role="tab"]',
+      );
     buttons?.[nextIndex]?.focus();
   };
 
@@ -115,14 +131,14 @@ export function CredentialsSection({
             {asPage ? (
               <h1
                 className="text-3xl font-bold tracking-[-0.025em] text-[var(--text-primary)] md:text-[2.25rem]"
-                style={{ textWrap: 'balance' }}
+                style={{ textWrap: "balance" }}
               >
                 {credentials.heading}
               </h1>
             ) : (
               <h2
                 className="text-3xl font-bold tracking-[-0.025em] text-[var(--text-primary)] md:text-[2.25rem]"
-                style={{ textWrap: 'balance' }}
+                style={{ textWrap: "balance" }}
               >
                 {credentials.heading}
               </h2>
@@ -136,33 +152,39 @@ export function CredentialsSection({
               <button
                 type="button"
                 role="tab"
-                tabIndex={activeTab === 'stack' ? 0 : -1}
-                aria-selected={activeTab === 'stack'}
-                onClick={() => setActiveTab('stack')}
+                tabIndex={activeTab === "stack" ? 0 : -1}
+                aria-selected={activeTab === "stack"}
+                onClick={() => setActiveTab("stack")}
                 onKeyDown={(e) => handleTabKeyDown(e, 0)}
-                className={getSegmentedOptionClass(activeTab === 'stack', 'md')}
+                className={getSegmentedOptionClass(activeTab === "stack", "md")}
               >
                 {credentials.tabStack}
               </button>
               <button
                 type="button"
                 role="tab"
-                tabIndex={activeTab === 'education' ? 0 : -1}
-                aria-selected={activeTab === 'education'}
-                onClick={() => setActiveTab('education')}
+                tabIndex={activeTab === "education" ? 0 : -1}
+                aria-selected={activeTab === "education"}
+                onClick={() => setActiveTab("education")}
                 onKeyDown={(e) => handleTabKeyDown(e, 1)}
-                className={getSegmentedOptionClass(activeTab === 'education', 'md')}
+                className={getSegmentedOptionClass(
+                  activeTab === "education",
+                  "md",
+                )}
               >
                 {credentials.tabEducation}
               </button>
               <button
                 type="button"
                 role="tab"
-                tabIndex={activeTab === 'certifications' ? 0 : -1}
-                aria-selected={activeTab === 'certifications'}
-                onClick={() => setActiveTab('certifications')}
+                tabIndex={activeTab === "certifications" ? 0 : -1}
+                aria-selected={activeTab === "certifications"}
+                onClick={() => setActiveTab("certifications")}
                 onKeyDown={(e) => handleTabKeyDown(e, 2)}
-                className={getSegmentedOptionClass(activeTab === 'certifications', 'md')}
+                className={getSegmentedOptionClass(
+                  activeTab === "certifications",
+                  "md",
+                )}
               >
                 {credentials.tabCertifications}
               </button>
@@ -174,45 +196,58 @@ export function CredentialsSection({
         <div className="mt-8 grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Sticky Left Overview Card */}
           <div className="lg:col-span-4">
-            <div className={`space-y-5 rounded-2xl p-6 lg:sticky lg:top-24 ${getGlassSurfaceClass('panel', true)}`}>
+            <div
+              className={`space-y-5 rounded-2xl p-6 lg:sticky lg:top-24 ${getGlassSurfaceClass("panel", true)}`}
+            >
               <p className="text-[15px] leading-[1.65] text-[var(--text-secondary)]">
                 {credentials.intro}
               </p>
 
-              <div className="border-t border-[var(--border-hairline)] pt-4">
-                <div className="flex items-center gap-2 text-xs font-semibold text-[var(--text-muted)]">
-                  <Award className="h-3.5 w-3.5 text-[var(--highlight)]" aria-hidden="true" />
-                  <span>{credentials.achievementsTitle}</span>
+              {credentials.achievements.length > 0 && (
+                <div className="border-t border-[var(--border-hairline)] pt-4">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[var(--text-muted)]">
+                    <Award
+                      className="h-3.5 w-3.5 text-[var(--highlight)]"
+                      aria-hidden="true"
+                    />
+                    <span>{credentials.achievementsTitle}</span>
+                  </div>
+                  <ul className="mt-2.5 space-y-2 text-xs leading-[1.6] text-[var(--text-secondary)]">
+                    {credentials.achievements.map((ach) => (
+                      <li key={ach.title} className="flex gap-2">
+                        <span
+                          aria-hidden="true"
+                          className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"
+                        />
+                        <div>
+                          <p className="font-semibold text-[var(--text-primary)]">
+                            {ach.title} ·{" "}
+                            <span className="font-medium text-[var(--accent)]">
+                              {ach.organization}
+                            </span>
+                          </p>
+                          <p className="mt-0.5 text-[11px] text-[var(--text-muted)]">
+                            {ach.detail} ({ach.year})
+                          </p>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <ul className="mt-2.5 space-y-2 text-xs leading-[1.6] text-[var(--text-secondary)]">
-                  {credentials.achievements.map((ach) => (
-                    <li key={ach.title} className="flex gap-2">
-                      <span
-                        aria-hidden="true"
-                        className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"
-                      />
-                      <div>
-                        <p className="font-semibold text-[var(--text-primary)]">
-                          {ach.title} · <span className="font-medium text-[var(--accent)]">{ach.organization}</span>
-                        </p>
-                        <p className="mt-0.5 text-[11px] text-[var(--text-muted)]">
-                          {ach.detail} ({ach.year})
-                        </p>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              )}
 
               <div className="border-t border-[var(--border-hairline)] pt-4">
                 <div className="flex items-center gap-2 text-xs font-semibold text-[var(--text-muted)]">
-                  <Languages className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+                  <Languages
+                    className="h-3.5 w-3.5 text-[var(--accent)]"
+                    aria-hidden="true"
+                  />
                   <span>{credentials.languagesTitle}</span>
                 </div>
                 <p className="mt-2 text-xs leading-[1.6] text-[var(--text-primary)]">
                   {credentials.spokenLanguages
                     .map((lang) => `${lang.language} (${lang.proficiency})`)
-                    .join(' · ')}
+                    .join(" · ")}
                 </p>
               </div>
 
@@ -234,7 +269,13 @@ export function CredentialsSection({
             className="lg:col-span-8"
           >
             {/* Technical Stack */}
-            <div className={activeTab === 'stack' ? 'block' : 'hidden print:block print:mt-6'}>
+            <div
+              className={
+                activeTab === "stack"
+                  ? "block"
+                  : "hidden print:block print:mt-6"
+              }
+            >
               <h3 className="mb-3 hidden font-mono-tabular text-xs font-medium text-[var(--highlight)] print:block">
                 {credentials.tabStack}
               </h3>
@@ -244,7 +285,7 @@ export function CredentialsSection({
                     key={group.category}
                     data-print-avoid-break
                     onMouseMove={spotlight.onMouseMove}
-                    className={`rounded-2xl p-5 ${getGlassSurfaceClass('card', true)}`}
+                    className={`rounded-2xl p-5 ${getGlassSurfaceClass("card", true)}`}
                   >
                     <div className="flex items-center gap-2.5 border-b border-[var(--border-hairline)] pb-3">
                       <span className="glass-chip inline-flex h-8 w-8 items-center justify-center rounded-lg">
@@ -258,7 +299,8 @@ export function CredentialsSection({
                     <div className="mt-4 flex flex-wrap gap-2">
                       {group.detailedItems.map((skill) => {
                         const dots = getSkillProficiencyDots(skill.level);
-                        const levelText = credentials.proficiencyLabels[skill.level];
+                        const levelText =
+                          credentials.proficiencyLabels[skill.level];
                         return (
                           <div
                             key={skill.name}
@@ -276,8 +318,8 @@ export function CredentialsSection({
                                   key={dot}
                                   className={`h-1.5 w-1.5 rounded-full ${
                                     dot <= dots
-                                      ? 'bg-[var(--accent)]'
-                                      : 'bg-[var(--border-strong)]'
+                                      ? "bg-[var(--accent)]"
+                                      : "bg-[var(--border-strong)]"
                                   }`}
                                 />
                               ))}
@@ -302,13 +344,23 @@ export function CredentialsSection({
             </div>
 
             {/* Education Vertical Timeline */}
-            <div className={activeTab === 'education' ? 'block' : 'hidden print:block print:mt-6'}>
+            <div
+              className={
+                activeTab === "education"
+                  ? "block"
+                  : "hidden print:block print:mt-6"
+              }
+            >
               <h3 className="mb-3 hidden font-mono-tabular text-xs font-medium text-[var(--highlight)] print:block">
                 {credentials.tabEducation}
               </h3>
               <ol className="relative ml-4 space-y-5 border-l border-[var(--border-hairline)] pl-8">
                 {credentials.education.map((item) => (
-                  <li key={item.degree} data-print-avoid-break className="relative">
+                  <li
+                    key={item.degree}
+                    data-print-avoid-break
+                    className="relative"
+                  >
                     <span
                       aria-hidden="true"
                       className="glass-chip absolute -left-[50.5px] top-4 flex h-9 w-9 items-center justify-center rounded-xl text-[var(--accent)] shadow-xs"
@@ -318,7 +370,7 @@ export function CredentialsSection({
 
                     <div
                       onMouseMove={spotlight.onMouseMove}
-                      className={`rounded-2xl p-5 ${getGlassSurfaceClass('card', true)}`}
+                      className={`rounded-2xl p-5 ${getGlassSurfaceClass("card", true)}`}
                     >
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
                         <span className="font-mono-tabular text-xs font-semibold text-[var(--accent)]">
@@ -344,7 +396,13 @@ export function CredentialsSection({
             </div>
 
             {/* Verified Certifications Grid */}
-            <div className={activeTab === 'certifications' ? 'block' : 'hidden print:block print:mt-6'}>
+            <div
+              className={
+                activeTab === "certifications"
+                  ? "block"
+                  : "hidden print:block print:mt-6"
+              }
+            >
               <h3 className="mb-3 hidden font-mono-tabular text-xs font-medium text-[var(--highlight)] print:block">
                 {credentials.tabCertifications}
               </h3>
@@ -355,7 +413,7 @@ export function CredentialsSection({
                     key={cert.title}
                     data-print-avoid-break
                     onMouseMove={spotlight.onMouseMove}
-                    className={`flex h-full flex-col justify-between rounded-2xl p-5 ${getGlassSurfaceClass('card', true)}`}
+                    className={`flex h-full flex-col justify-between rounded-2xl p-5 ${getGlassSurfaceClass("card", true)}`}
                   >
                     <div>
                       <div className="flex items-start justify-between gap-3">
@@ -381,11 +439,15 @@ export function CredentialsSection({
                       <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-hairline)] pt-3">
                         {cert.credentialId ? (
                           <span className="font-mono-tabular text-[11px] text-[var(--text-muted)]">
-                            {credentials.certificateIdLabel}: {cert.credentialId}
+                            {credentials.certificateIdLabel}:{" "}
+                            {cert.credentialId}
                           </span>
                         ) : (
                           <span className="inline-flex items-center gap-1 text-[11px] text-[var(--text-muted)]">
-                            <Award className="h-3 w-3 text-[var(--highlight)]" aria-hidden="true" />
+                            <Award
+                              className="h-3 w-3 text-[var(--highlight)]"
+                              aria-hidden="true"
+                            />
                             <span>{cert.year}</span>
                           </span>
                         )}
@@ -396,7 +458,10 @@ export function CredentialsSection({
                             onClick={() => setSelectedCert(cert)}
                             className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent)] transition-colors hover:text-[var(--accent-hover)] print:hidden cursor-pointer"
                           >
-                            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                            <ExternalLink
+                              className="h-3.5 w-3.5"
+                              aria-hidden="true"
+                            />
                             <span>{credentials.viewCertificate}</span>
                           </button>
                         )}
@@ -432,26 +497,32 @@ export function CredentialsSection({
               exit={{ opacity: 0, y: 10, scale: 0.98 }}
               transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className={`relative flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl text-[var(--text-primary)] shadow-2xl ${getGlassSurfaceClass('elevated')}`}
+              className={`relative flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl text-[var(--text-primary)] shadow-2xl ${getGlassSurfaceClass("elevated")}`}
             >
               <div className="flex items-center justify-between gap-4 border-b border-[var(--border-hairline)] bg-[var(--surface-elevated)]/95 px-6 py-4">
                 <div className="min-w-0">
                   <p className="font-mono-tabular text-[11px] font-medium text-[var(--highlight)]">
                     {selectedCert.issuer} · {selectedCert.year}
                   </p>
-                  <h3 id="cert-modal-title" className="truncate text-base font-bold text-[var(--text-primary)]">
+                  <h3
+                    id="cert-modal-title"
+                    className="truncate text-base font-bold text-[var(--text-primary)]"
+                  >
                     {selectedCert.title}
                   </h3>
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">
-                  {selectedCert.credentialType === 'pdf' && (
+                  {selectedCert.credentialType === "pdf" && (
                     <a
                       href={selectedCert.credentialUrl}
                       download
                       className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3.5 py-2 text-xs font-semibold text-[var(--accent-contrast)] whitespace-nowrap transition-colors hover:bg-[var(--accent-hover)]"
                     >
-                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                      <ExternalLink
+                        className="h-3.5 w-3.5"
+                        aria-hidden="true"
+                      />
                       <span>{credentials.openPdfCertificate}</span>
                     </a>
                   )}
@@ -459,7 +530,7 @@ export function CredentialsSection({
                     type="button"
                     onClick={() => setSelectedCert(null)}
                     aria-label={credentials.closeCertificateAria}
-                    className={`inline-flex h-9 w-9 items-center justify-center rounded-lg text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer ${getGlassSurfaceClass('chip')}`}
+                    className={`inline-flex h-9 w-9 items-center justify-center rounded-lg text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer ${getGlassSurfaceClass("chip")}`}
                   >
                     <X className="h-4 w-4" />
                   </button>
@@ -467,7 +538,7 @@ export function CredentialsSection({
               </div>
 
               <div className="overflow-y-auto p-5 md:p-6">
-                {selectedCert.credentialType === 'pdf' ? (
+                {selectedCert.credentialType === "pdf" ? (
                   <div className="space-y-4">
                     <div className="h-[62vh] min-h-[380px] w-full overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-white">
                       <iframe

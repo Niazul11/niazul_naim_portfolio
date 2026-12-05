@@ -1,11 +1,11 @@
-import { useEffect, useRef } from 'react';
-import { Download, Mail, MapPin, Phone, Printer, X } from 'lucide-react';
-import { getLocalizedPortfolio, type AppLanguage } from '../data/localization';
-import { PROFILE } from '../data/portfolioData';
-import { useFocusTrap } from '../hooks/useFocusTrap';
-import { getGlassSurfaceClass } from '../utils/uiClasses';
-import { BrandLogo, GitHubMark, LinkedInMark } from './BrandLogo';
-import { PortraitImage } from './PortraitImage';
+import { useEffect, useRef } from "react";
+import { Download, Mail, MapPin, Phone, Printer, X } from "lucide-react";
+import { getLocalizedPortfolio, type AppLanguage } from "../data/localization";
+import { PROFILE } from "../data/portfolioData";
+import { useFocusTrap } from "../hooks/useFocusTrap";
+import { getGlassSurfaceClass } from "../utils/uiClasses";
+import { BrandLogo, GitHubMark, LinkedInMark } from "./BrandLogo";
+import { PortraitImage } from "./PortraitImage";
 
 interface CvModalProps {
   language: AppLanguage;
@@ -19,7 +19,7 @@ export function CvModal({ language, open, onClose }: CvModalProps) {
   useEffect(() => {
     if (!open) return;
     const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = prevOverflow;
     };
@@ -43,7 +43,7 @@ export function CvModal({ language, open, onClose }: CvModalProps) {
       <div
         ref={dialogRef}
         tabIndex={-1}
-        className={`relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl text-[var(--text-primary)] shadow-2xl print:block print:max-h-none print:w-full print:max-w-none print:overflow-visible print:rounded-none print:border-0 print:bg-white print:text-slate-900 print:shadow-none print:ring-0 ${getGlassSurfaceClass('elevated')}`}
+        className={`relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl text-[var(--text-primary)] shadow-2xl print:block print:max-h-none print:w-full print:max-w-none print:overflow-visible print:rounded-none print:border-0 print:bg-white print:text-slate-900 print:shadow-none print:ring-0 ${getGlassSurfaceClass("elevated")}`}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-hairline)] bg-[var(--surface-elevated)]/95 px-6 py-4 print:hidden">
@@ -82,12 +82,18 @@ export function CvModal({ language, open, onClose }: CvModalProps) {
         </div>
 
         <div className="space-y-7 p-6 md:p-8 print:space-y-4 print:p-0">
-          <div data-print-avoid-break className="border-b border-[var(--border-hairline)] pb-6 print:pb-4">
+          <div
+            data-print-avoid-break
+            className="border-b border-[var(--border-hairline)] pb-6 print:pb-4"
+          >
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-3.5">
                 <BrandLogo size="md" />
                 <div>
-                  <h2 id="cv-modal-title" className="text-2xl font-semibold tracking-tight md:text-3xl">
+                  <h2
+                    id="cv-modal-title"
+                    className="text-2xl font-semibold tracking-tight md:text-3xl"
+                  >
                     {profile.fullName}
                   </h2>
                   <p className="mt-0.5 text-sm text-[var(--accent)]">
@@ -145,7 +151,9 @@ export function CvModal({ language, open, onClose }: CvModalProps) {
                   className="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline"
                 >
                   <div>
-                    <p className="text-sm font-semibold text-[var(--text-primary)]">{edu.degree}</p>
+                    <p className="text-sm font-semibold text-[var(--text-primary)]">
+                      {edu.degree}
+                    </p>
                     <p className="text-xs text-[var(--text-secondary)]">
                       {edu.institution} · {edu.boardOrLocation}
                     </p>
@@ -158,15 +166,22 @@ export function CvModal({ language, open, onClose }: CvModalProps) {
             </div>
           </div>
 
-          <div data-print-avoid-break className="border-t border-[var(--border-hairline)] pt-6 print:pt-4">
+          <div
+            data-print-avoid-break
+            className="border-t border-[var(--border-hairline)] pt-6 print:pt-4"
+          >
             <h3 className="text-xs font-semibold tracking-wide text-[var(--text-muted)]">
               {cvModal.skillsTitle}
             </h3>
             <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 print:mt-2 print:gap-2">
               {credentials.skillGroups.map((group) => (
                 <div key={group.category}>
-                  <p className="text-xs font-semibold text-[var(--text-primary)]">{group.category}</p>
-                  <p className="mt-0.5 text-xs text-[var(--text-secondary)]">{group.items.join(' · ')}</p>
+                  <p className="text-xs font-semibold text-[var(--text-primary)]">
+                    {group.category}
+                  </p>
+                  <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
+                    {group.items.join(" · ")}
+                  </p>
                 </div>
               ))}
             </div>
@@ -180,10 +195,17 @@ export function CvModal({ language, open, onClose }: CvModalProps) {
               {work.projects.map((proj) => (
                 <div key={proj.id} data-print-avoid-break>
                   <p className="text-sm font-semibold text-[var(--text-primary)]">
-                    {proj.title} — <span className="font-normal text-[var(--text-secondary)]">{proj.subtitle}</span>
+                    {proj.title} —{" "}
+                    <span className="font-normal text-[var(--text-secondary)]">
+                      {proj.subtitle}
+                    </span>
                   </p>
-                  <p className="mt-0.5 text-xs text-[var(--accent)]">{proj.stack.join(' · ')}</p>
-                  <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">{proj.summary}</p>
+                  <p className="mt-0.5 text-xs text-[var(--accent)]">
+                    {proj.stack.join(" · ")}
+                  </p>
+                  <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+                    {proj.summary}
+                  </p>
                 </div>
               ))}
             </div>
@@ -200,25 +222,33 @@ export function CvModal({ language, open, onClose }: CvModalProps) {
               <ul className="mt-2 space-y-1.5 text-xs text-[var(--text-secondary)]">
                 {credentials.certifications.map((cert) => (
                   <li key={cert.title}>
-                    <span className="font-medium text-[var(--text-primary)]">{cert.title}</span> — {cert.issuer}
+                    <span className="font-medium text-[var(--text-primary)]">
+                      {cert.title}
+                    </span>{" "}
+                    — {cert.issuer}
                   </li>
                 ))}
               </ul>
             </div>
 
             <div className="space-y-4">
-              <div>
-                <h3 className="text-xs font-semibold tracking-wide text-[var(--text-muted)]">
-                  {cvModal.achievementsTitle}
-                </h3>
-                <ul className="mt-2 space-y-1.5 text-xs text-[var(--text-secondary)]">
-                  {credentials.achievements.map((ach) => (
-                    <li key={ach.title}>
-                      <span className="font-medium text-[var(--text-primary)]">{ach.title}</span> — {ach.organization}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              {credentials.achievements.length > 0 && (
+                <div>
+                  <h3 className="text-xs font-semibold tracking-wide text-[var(--text-muted)]">
+                    {cvModal.achievementsTitle}
+                  </h3>
+                  <ul className="mt-2 space-y-1.5 text-xs text-[var(--text-secondary)]">
+                    {credentials.achievements.map((ach) => (
+                      <li key={ach.title}>
+                        <span className="font-medium text-[var(--text-primary)]">
+                          {ach.title}
+                        </span>{" "}
+                        — {ach.organization}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
               <div>
                 <h3 className="text-xs font-semibold tracking-wide text-[var(--text-muted)]">
                   {cvModal.languagesTitle}
@@ -226,7 +256,7 @@ export function CvModal({ language, open, onClose }: CvModalProps) {
                 <p className="mt-1 text-xs text-[var(--text-secondary)]">
                   {credentials.spokenLanguages
                     .map((l) => `${l.language} (${l.proficiency})`)
-                    .join(' · ')}
+                    .join(" · ")}
                 </p>
               </div>
             </div>

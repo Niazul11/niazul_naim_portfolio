@@ -633,15 +633,6 @@ export const LOCALIZED_PORTFOLIO: Record<AppLanguage, LocalizedContent> = {
             'লাইভ টেলিমেট্রিসহ Three.js WebGL ফিজিক্স সিমুলেশন এবং OpenGL দৃশ্য নির্মাণ করেছি।',
           tags: ['Three.js', 'WebGL', 'C++ / OpenGL'],
         },
-        {
-          ...JOURNEY_TIMELINE[3],
-          period: '২০২৩ — বর্তমান',
-          title: 'সক্রিয় সদস্য',
-          organization: 'DIU কম্পিউটার অ্যান্ড প্রোগ্রামিং ক্লাব',
-          summary:
-            'প্রবলেম সলভিং, সফটওয়্যার ইঞ্জিনিয়ারিং ওয়ার্কশপ এবং যৌথ কোড রিভিউতে নিয়মিত অংশগ্রহণ।',
-          tags: ['প্রবলেম সলভিং', 'ওয়ার্কশপ', 'দলগত কাজ'],
-        },
       ],
       learningHeading: 'পরবর্তী লক্ষ্য',
       learningItems: [
@@ -871,13 +862,6 @@ export const LOCALIZED_PORTFOLIO: Record<AppLanguage, LocalizedContent> = {
       ],
       achievementsTitle: 'অর্জন ও কার্যক্রম',
       achievements: [
-        {
-          title: 'সক্রিয় সদস্য',
-          organization: 'DIU কম্পিউটার অ্যান্ড প্রোগ্রামিং ক্লাব (DIU CPC)',
-          detail:
-            'অ্যালগরিদমিক প্রশিক্ষণ, সফটওয়্যার ইঞ্জিনিয়ারিং ওয়ার্কশপ এবং বিভিন্ন প্রযুক্তিগত আয়োজনে সহপাঠীদের সাথে যৌথভাবে কাজ করছি।',
-          year: '২০২৩ — বর্তমান',
-        },
       ],
       spokenLanguages: [
         { language: 'বাংলা', proficiency: 'মাতৃভাষা' },
