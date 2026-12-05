@@ -442,13 +442,14 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     category: 'Backend & Database',
     iconKey: 'database',
-    items: ['Node.js', 'Express.js', 'REST APIs', 'JWT', 'PostgreSQL'],
+    items: ['Node.js', 'Express.js', 'REST APIs', 'JWT', 'PostgreSQL', 'MySQL'],
     detailedItems: [
       { name: 'Node.js', level: 'Intermediate', context: 'Server code for both full-stack projects' },
       { name: 'Express.js', level: 'Intermediate', context: 'Routes, middleware and error handling' },
       { name: 'REST APIs', level: 'Intermediate', context: 'JSON APIs with validation' },
       { name: 'JWT', level: 'Intermediate', context: 'Login sessions and role checks' },
       { name: 'PostgreSQL', level: 'Intermediate', context: 'Table design, joins and transactions' },
+      { name: 'MySQL', level: 'Intermediate', context: 'University database course (DBMS)' },
     ],
   },
   {
