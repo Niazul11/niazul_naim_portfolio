@@ -537,7 +537,7 @@ export const LOCALIZED_PORTFOLIO: Record<AppLanguage, LocalizedContent> = {
         headlineTagline:
           'React, TypeScript, Node.js, Express.js, PostgreSQL ও Three.js দিয়ে পরিচ্ছন্ন ও নির্ভরযোগ্য ওয়েব অ্যাপ্লিকেশন নির্মাণ।',
         summary:
-          'ড্যাফোডিল ইন্টারন্যাশনাল ইউনিভার্সিটির সিএসই শেষ বর্ষের শিক্ষার্থী — React, TypeScript ও Node.js অ্যাপ্লিকেশন নির্মাণে অভিজ্ঞ।',
+          'ড্যাফোডিল ইন্টারন্যাশনাল ইউনিভার্সিটি থেকে সিএসই গ্র্যাজুয়েট — React, TypeScript ও Node.js অ্যাপ্লিকেশন নির্মাণে অভিজ্ঞ।',
         aboutExtended:
           'ফুল-স্ট্যাক ওয়েব প্ল্যাটফর্ম, গার্মেন্টস এক্সপোর্ট সিস্টেম, Three.js থ্রিডি সিমুলেশন এবং ডেঙ্গু এমএল গবেষণায় কাজ করছি।',
       },
@@ -551,7 +551,7 @@ export const LOCALIZED_PORTFOLIO: Record<AppLanguage, LocalizedContent> = {
         },
         {
           id: 'repositories',
-          numericTarget: 11,
+          numericTarget: 10,
           decimals: 0,
           suffix: '',
           label: 'পাবলিক রিপোজিটরি',
@@ -569,7 +569,7 @@ export const LOCALIZED_PORTFOLIO: Record<AppLanguage, LocalizedContent> = {
           decimals: 0,
           suffix: '',
           prefix: 'ডিসে ',
-          label: 'সম্ভাব্য স্নাতক',
+          label: 'স্নাতক সম্পন্ন',
           staticDisplay: 'ডিসে ২০২৬',
         },
       ],
@@ -608,11 +608,11 @@ export const LOCALIZED_PORTFOLIO: Record<AppLanguage, LocalizedContent> = {
       items: [
         {
           ...JOURNEY_TIMELINE[0],
-          period: '২০২৬ — বর্তমান',
-          title: 'আন্ডারগ্র্যাজুয়েট গবেষক',
+          period: '২০২৬',
+          title: 'আন্ডারগ্র্যাজুয়েট থিসিস (সম্পন্ন)',
           organization: 'ড্যাফোডিল ইন্টারন্যাশনাল ইউনিভার্সিটি · ঢাকা মেডিকেল কলেজ হাসপাতাল',
           summary:
-            'রোগীর উপসর্গ থেকে প্রাথমিক ডেঙ্গু শনাক্তকরণ নিয়ে গবেষণা: ১,০১৮ জন রোগীর সাক্ষাৎকার, উন্মুক্ত ডেটাসেট প্রকাশ এবং পাঁচটি মেশিন লার্নিং মডেলের তুলনা।',
+            'থিসিস: “Early detection of dengue infection using machine learning”। ১,০১৮ জন রোগীর সাক্ষাৎকার, উন্মুক্ত ডেটাসেট প্রকাশ এবং পাঁচটি মেশিন লার্নিং মডেলের তুলনা।',
           tags: ['Python', 'scikit-learn', 'গবেষণা'],
         },
         {
@@ -632,15 +632,6 @@ export const LOCALIZED_PORTFOLIO: Record<AppLanguage, LocalizedContent> = {
           summary:
             'লাইভ টেলিমেট্রিসহ Three.js WebGL ফিজিক্স সিমুলেশন এবং OpenGL দৃশ্য নির্মাণ করেছি।',
           tags: ['Three.js', 'WebGL', 'C++ / OpenGL'],
-        },
-        {
-          ...JOURNEY_TIMELINE[3],
-          period: '২০২৩ — বর্তমান',
-          title: 'সক্রিয় সদস্য',
-          organization: 'DIU কম্পিউটার অ্যান্ড প্রোগ্রামিং ক্লাব',
-          summary:
-            'প্রবলেম সলভিং, সফটওয়্যার ইঞ্জিনিয়ারিং ওয়ার্কশপ এবং যৌথ কোড রিভিউতে নিয়মিত অংশগ্রহণ।',
-          tags: ['প্রবলেম সলভিং', 'ওয়ার্কশপ', 'দলগত কাজ'],
         },
       ],
       learningHeading: 'পরবর্তী লক্ষ্য',
@@ -742,7 +733,7 @@ export const LOCALIZED_PORTFOLIO: Record<AppLanguage, LocalizedContent> = {
         {
           ...PROJECTS[3],
           year: '২০২৬',
-          role: 'আন্ডারগ্র্যাজুয়েট গবেষক · কো-ফার্স্ট অথর',
+          role: 'আন্ডারগ্র্যাজুয়েট থিসিস · কো-ফার্স্ট অথর',
           subtitle: 'উপসর্গ-ভিত্তিক মেশিন লার্নিং গবেষণা',
           summary:
             'রোগীর বলা উপসর্গ দিয়ে ডেঙ্গু পজিটিভ ও নেগেটিভ রোগী কতটা আলাদা করা যায় তা নিয়ে হাসপাতাল-ভিত্তিক গবেষণা, সাথে ১,০১৮ জন রোগীর উন্মুক্ত ডেটাসেট ও ব্রাউজারে চলা একটি রিসার্চ ডেমো।',
@@ -822,11 +813,11 @@ export const LOCALIZED_PORTFOLIO: Record<AppLanguage, LocalizedContent> = {
           degree: 'ব্যাচেলর অব সায়েন্স ইন কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং',
           institution: 'ড্যাফোডিল ইন্টারন্যাশনাল ইউনিভার্সিটি',
           boardOrLocation: 'ঢাকা, বাংলাদেশ',
-          period: 'সম্ভাব্য ডিসেম্বর ২০২৬',
-          metricLabel: 'ধরন',
-          metricValue: 'শেষ বর্ষ · সিএসই',
+          period: 'ডিসেম্বর ২০২৬',
+          metricLabel: 'সিজিপিএ',
+          metricValue: '৩.৬৫ / ৪.০০',
           description:
-            'ডেটা স্ট্রাকচার, অ্যালগরিদম, ডিবিএমএস, অপারেটিং সিস্টেম, সফটওয়্যার ইঞ্জিনিয়ারিং, কম্পিউটার গ্রাফিক্স এবং মেশিন লার্নিং কোর্সওয়ার্ক।',
+            'ডেটা স্ট্রাকচার, অ্যালগরিদম, ডিবিএমএস, অপারেটিং সিস্টেম, সফটওয়্যার ইঞ্জিনিয়ারিং, কম্পিউটার গ্রাফিক্স এবং মেশিন লার্নিং কোর্সওয়ার্ক। থিসিস: “Early detection of dengue infection using machine learning”।',
         },
         {
           degree: 'উচ্চ মাধ্যমিক সার্টিফিকেট (HSC), বিজ্ঞান',
@@ -871,13 +862,6 @@ export const LOCALIZED_PORTFOLIO: Record<AppLanguage, LocalizedContent> = {
       ],
       achievementsTitle: 'অর্জন ও কার্যক্রম',
       achievements: [
-        {
-          title: 'সক্রিয় সদস্য',
-          organization: 'DIU কম্পিউটার অ্যান্ড প্রোগ্রামিং ক্লাব (DIU CPC)',
-          detail:
-            'অ্যালগরিদমিক প্রশিক্ষণ, সফটওয়্যার ইঞ্জিনিয়ারিং ওয়ার্কশপ এবং বিভিন্ন প্রযুক্তিগত আয়োজনে সহপাঠীদের সাথে যৌথভাবে কাজ করছি।',
-          year: '২০২৩ — বর্তমান',
-        },
       ],
       spokenLanguages: [
         { language: 'বাংলা', proficiency: 'মাতৃভাষা' },

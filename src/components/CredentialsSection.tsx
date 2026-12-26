@@ -179,30 +179,32 @@ export function CredentialsSection({
                 {credentials.intro}
               </p>
 
-              <div className="border-t border-[var(--border-hairline)] pt-4">
-                <div className="flex items-center gap-2 text-xs font-semibold text-[var(--text-muted)]">
-                  <Award className="h-3.5 w-3.5 text-[var(--highlight)]" aria-hidden="true" />
-                  <span>{credentials.achievementsTitle}</span>
+              {credentials.achievements.length > 0 && (
+                <div className="border-t border-[var(--border-hairline)] pt-4">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[var(--text-muted)]">
+                    <Award className="h-3.5 w-3.5 text-[var(--highlight)]" aria-hidden="true" />
+                    <span>{credentials.achievementsTitle}</span>
+                  </div>
+                  <ul className="mt-2.5 space-y-2 text-xs leading-[1.6] text-[var(--text-secondary)]">
+                    {credentials.achievements.map((ach) => (
+                      <li key={ach.title} className="flex gap-2">
+                        <span
+                          aria-hidden="true"
+                          className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"
+                        />
+                        <div>
+                          <p className="font-semibold text-[var(--text-primary)]">
+                            {ach.title} · <span className="font-medium text-[var(--accent)]">{ach.organization}</span>
+                          </p>
+                          <p className="mt-0.5 text-[11px] text-[var(--text-muted)]">
+                            {ach.detail} ({ach.year})
+                          </p>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <ul className="mt-2.5 space-y-2 text-xs leading-[1.6] text-[var(--text-secondary)]">
-                  {credentials.achievements.map((ach) => (
-                    <li key={ach.title} className="flex gap-2">
-                      <span
-                        aria-hidden="true"
-                        className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"
-                      />
-                      <div>
-                        <p className="font-semibold text-[var(--text-primary)]">
-                          {ach.title} · <span className="font-medium text-[var(--accent)]">{ach.organization}</span>
-                        </p>
-                        <p className="mt-0.5 text-[11px] text-[var(--text-muted)]">
-                          {ach.detail} ({ach.year})
-                        </p>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              )}
 
               <div className="border-t border-[var(--border-hairline)] pt-4">
                 <div className="flex items-center gap-2 text-xs font-semibold text-[var(--text-muted)]">
@@ -325,7 +327,7 @@ export function CredentialsSection({
                           {item.period}
                         </span>
                         <span className="font-mono-tabular text-xs font-medium text-[var(--highlight)]">
-                          {item.metricValue}
+                          {item.metricLabel}: {item.metricValue}
                         </span>
                       </div>
                       <h3 className="mt-1.5 text-base font-bold tracking-tight text-[var(--text-primary)] md:text-lg">

@@ -207,18 +207,20 @@ export function CvModal({ language, open, onClose }: CvModalProps) {
             </div>
 
             <div className="space-y-4">
-              <div>
-                <h3 className="text-xs font-semibold tracking-wide text-[var(--text-muted)]">
-                  {cvModal.achievementsTitle}
-                </h3>
-                <ul className="mt-2 space-y-1.5 text-xs text-[var(--text-secondary)]">
-                  {credentials.achievements.map((ach) => (
-                    <li key={ach.title}>
-                      <span className="font-medium text-[var(--text-primary)]">{ach.title}</span> — {ach.organization}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              {credentials.achievements.length > 0 && (
+                <div>
+                  <h3 className="text-xs font-semibold tracking-wide text-[var(--text-muted)]">
+                    {cvModal.achievementsTitle}
+                  </h3>
+                  <ul className="mt-2 space-y-1.5 text-xs text-[var(--text-secondary)]">
+                    {credentials.achievements.map((ach) => (
+                      <li key={ach.title}>
+                        <span className="font-medium text-[var(--text-primary)]">{ach.title}</span> — {ach.organization}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
               <div>
                 <h3 className="text-xs font-semibold tracking-wide text-[var(--text-muted)]">
                   {cvModal.languagesTitle}

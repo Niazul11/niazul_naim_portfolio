@@ -105,7 +105,7 @@ export const PROFILE = {
   headlineTagline:
     'Building clean, reliable web applications using React, TypeScript, Node.js, Express.js, PostgreSQL, and Three.js.',
   summary:
-    'Computer Science & Engineering final-year student at Daffodil International University building React, TypeScript, and Node.js applications.',
+    'Computer Science & Engineering graduate from Daffodil International University building React, TypeScript, and Node.js applications.',
   aboutExtended:
     'Work includes full-stack web platforms, garment export management systems, Three.js 3D simulations, and symptom-based dengue ML research.',
 };
@@ -120,7 +120,7 @@ export const HERO_STATS: StatMetric[] = [
   },
   {
     id: 'repositories',
-    numericTarget: 11,
+    numericTarget: 10,
     decimals: 0,
     suffix: '',
     label: 'Public Repositories',
@@ -138,7 +138,7 @@ export const HERO_STATS: StatMetric[] = [
     decimals: 0,
     suffix: '',
     prefix: 'Dec ',
-    label: 'Graduating',
+    label: 'Graduated',
     staticDisplay: 'Dec 2026',
   },
 ];
@@ -251,7 +251,7 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: 'Symptom-Based Machine Learning Research',
     category: 'Research & ML',
     year: '2026',
-    role: 'Undergraduate Researcher · Co-first author',
+    role: 'Undergraduate thesis · Co-first author',
     previewDomain: 'dengue-ml-website.vercel.app',
     previewImage: '/assets/projects/dengue-ml-preview.png',
     summary:
@@ -301,12 +301,12 @@ export const ARCHIVE_REPOS: ArchiveRepo[] = [
 export const JOURNEY_TIMELINE: JourneyItem[] = [
   {
     id: 'research-2026',
-    period: '2026 — Present',
+    period: '2026',
     type: 'research',
-    title: 'Undergraduate Researcher',
+    title: 'Undergraduate Thesis (completed)',
     organization: 'Daffodil International University · Dhaka Medical College Hospital',
     summary:
-      'Studying early dengue detection from patient symptoms: interviewed 1,018 patients, published an open dataset and compared five machine learning models.',
+      'Thesis: “Early detection of dengue infection using machine learning”. Interviewed 1,018 patients, published an open dataset and compared five machine learning models.',
     tags: ['Python', 'scikit-learn', 'Research'],
   },
   {
@@ -329,16 +329,6 @@ export const JOURNEY_TIMELINE: JourneyItem[] = [
       'Created interactive Three.js WebGL physics simulations and OpenGL scenes with live kinematic readouts.',
     tags: ['Three.js', 'WebGL', 'C++ / OpenGL'],
   },
-  {
-    id: 'community-2023',
-    period: '2023 — Present',
-    type: 'community',
-    title: 'Active Member',
-    organization: 'DIU Computer & Programming Club',
-    summary:
-      'Joining problem-solving sessions, software engineering workshops, and collaborative code reviews.',
-    tags: ['Problem Solving', 'Workshops', 'Teamwork'],
-  },
 ];
 
 export const CURRENTLY_LEARNING: string[] = [
@@ -353,11 +343,11 @@ export const EDUCATION: EducationItem[] = [
     degree: 'Bachelor of Science in Computer Science and Engineering',
     institution: 'Daffodil International University',
     boardOrLocation: 'Dhaka, Bangladesh',
-    period: 'Expected December 2026',
-    metricLabel: 'Focus',
-    metricValue: 'Final Year · CSE',
+    period: 'December 2026',
+    metricLabel: 'CGPA',
+    metricValue: '3.65 / 4.00',
     description:
-      'Core coursework in Data Structures, Algorithms, DBMS, Operating Systems, Software Engineering, Computer Graphics, and Machine Learning.',
+      'Core coursework in Data Structures, Algorithms, DBMS, Operating Systems, Software Engineering, Computer Graphics, and Machine Learning. Thesis: “Early detection of dengue infection using machine learning”.',
   },
   {
     degree: 'Higher Secondary Certificate (HSC), Science',
@@ -467,15 +457,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
 ];
 
-export const ACHIEVEMENTS = [
-  {
-    title: 'Active Member',
-    organization: 'DIU Computer & Programming Club (DIU CPC)',
-    detail:
-      'Collaborating with peers across algorithmic training, software engineering workshops, and tech events.',
-    year: '2023 — Present',
-  },
-];
+export const ACHIEVEMENTS: { title: string; organization: string; detail: string; year: string }[] = [];
 
 export const SPOKEN_LANGUAGES = [
   { language: 'Bangla', proficiency: 'Native' },
