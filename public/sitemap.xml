@@ -1,28 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://niazulnaim.dev/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <loc>https://niazulnaimportfolio.vercel.app/</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://niazulnaim.dev/journey</loc>
+    <loc>https://niazulnaimportfolio.vercel.app/journey</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://niazulnaim.dev/work</loc>
+    <loc>https://niazulnaimportfolio.vercel.app/work</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://niazulnaim.dev/credentials</loc>
+    <loc>https://niazulnaimportfolio.vercel.app/credentials</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://niazulnaim.dev/contact</loc>
+    <loc>https://niazulnaimportfolio.vercel.app/contact</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

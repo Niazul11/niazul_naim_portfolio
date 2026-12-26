@@ -95,7 +95,7 @@ report/
 | `/credentials` | Technical skills, education, and certifications |
 | `/contact` | Contact and professional profiles |
 
-Aliases such `/about`, `/projects`, `/skills`, and `/experience` are normalized to the corresponding portfolio routes.
+Aliases such as `/about`, `/projects`, `/skills`, and `/experience` are normalized to the corresponding portfolio routes.
 
 ## Local Development
 
