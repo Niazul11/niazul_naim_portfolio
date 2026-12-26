@@ -255,7 +255,7 @@ export const PROJECTS: ProjectItem[] = [
     previewDomain: 'dengue-ml-website.vercel.app',
     previewImage: '/assets/projects/dengue-ml-preview.png',
     summary:
-      'Hospital-based study that uses patient symptoms to tell early whether a case is dengue positive or negative, with an open dataset of 1,018 patients and a live web tool.',
+      'Hospital-based study of how well reported symptoms separate dengue-positive from dengue-negative patients, with an open dataset of 1,018 patients and a research demo that runs in the browser.',
     problem:
       'Early dengue symptoms frequently overlap with common viral fevers, and a lab test is not always close by, which delays diagnosis.',
     solution:
@@ -264,9 +264,9 @@ export const PROJECTS: ProjectItem[] = [
       'Python and scikit-learn pipeline; the trained neural network also runs in the browser on the project website.',
     stack: ['Python', 'scikit-learn', 'XGBoost', 'LightGBM', 'JavaScript'],
     highlights: [
-      'Interviewed 1,018 patients at the Dengue Ward of Dhaka Medical College Hospital (July to October 2026).',
+      'Interviewed 1,018 patients at Dhaka Medical College Hospital (July to October 2026): dengue-positive inpatients in the Dengue Ward and dengue-negative outpatients at the testing area.',
       'Published the dataset on Mendeley Data (doi.org/10.17632/t2h5528tc4.1).',
-      'The best models reached 98.99% accuracy and 99.15% recall on patients kept aside for testing.',
+      'The best models reached 98.99% accuracy and 99.15% recall on 198 held-out responses. Patients already knew their test result, so these scores probably overstate what is possible before testing.',
       'Co-first author (equal contribution) of a journal paper on the study, under supervisor review.',
     ],
     challenges: [
