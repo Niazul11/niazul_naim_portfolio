@@ -79,10 +79,6 @@ public/
 │   └── projects/            # Project preview artwork
 ├── robots.txt
 └── sitemap.xml
-report/
-├── StudentID_Portfolio.pdf
-├── StudentID_Portfolio_Report.md
-└── screenshots/
 ```
 
 ## Routes
