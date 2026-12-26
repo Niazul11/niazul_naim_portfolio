@@ -200,6 +200,7 @@ export const PROJECTS: ProjectItem[] = [
     highlights: [
       'Orders, buyers, daily sewing output, quality inspections and shipment, with each order’s stage worked out from its quantities.',
       'Dashboard with open orders, order value, late orders and shipments due in the next 30 days.',
+      'A forecast from the sewing pace that marks an order as at risk before it is late.',
       'JWT login with three roles: admin, merchandiser and production.',
     ],
     challenges: [
