@@ -1,4 +1,4 @@
-import { Activity, Layers, Microscope, ShoppingBag } from 'lucide-react';
+import { Activity, HardDrive, Layers, Microscope, ShoppingBag } from 'lucide-react';
 import type { ProjectSymbolKind } from '../data/portfolioData';
 
 interface ProjectSymbolProps {
@@ -14,6 +14,8 @@ export function ProjectSymbol({ kind }: ProjectSymbolProps) {
         return <Layers className="h-4 w-4 text-[var(--highlight)]" strokeWidth={1.75} />;
       case 'telemetry':
         return <Activity className="h-4 w-4 text-[var(--highlight)]" strokeWidth={1.75} />;
+      case 'disk':
+        return <HardDrive className="h-4 w-4 text-[var(--highlight)]" strokeWidth={1.75} />;
       case 'research':
         return <Microscope className="h-4 w-4 text-[var(--highlight)]" strokeWidth={1.75} />;
     }

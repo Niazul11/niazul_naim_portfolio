@@ -35,6 +35,7 @@ The portfolio presents selected engineering projects, research work, education, 
 | [ThreadFlow](https://threadflow-five.vercel.app) | Garment order, production and shipment tracking | React, TypeScript, Node.js, Express, PostgreSQL, JWT |
 | [TechPulse](https://techpulse-sooty.vercel.app) | Electronics shop with cart, wishlist and checkout | React, TypeScript, Node.js, Express, PostgreSQL, JWT |
 | [Early Dengue Detection](https://dengue-ml-website.vercel.app) | Machine learning research with an open dataset | Python, scikit-learn, pandas, JavaScript |
+| [File System Simulator](https://niazul11.github.io/file-system-simulator/) | Unix-style file system with crash recovery | TypeScript, React |
 | [Drop-Tower Telemetry Lab](https://drop-tower-telemetry-lab.vercel.app) | 3D physics simulation | React, TypeScript, Three.js |
 
 ## Technology Stack

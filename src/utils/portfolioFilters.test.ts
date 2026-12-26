@@ -74,9 +74,9 @@ test('filterProjectsByCategory isolates Full-Stack projects accurately', () => {
 });
 
 test('countProjectsByCategory matches filtered length for every category', () => {
-  assert.equal(countProjectsByCategory(PROJECTS, 'Systems & 3D'), 1);
+  assert.equal(countProjectsByCategory(PROJECTS, 'Systems & 3D'), 2);
   assert.equal(countProjectsByCategory(PROJECTS, 'Research & ML'), 1);
-  assert.equal(countProjectsByCategory(PROJECTS, 'All'), 4);
+  assert.equal(countProjectsByCategory(PROJECTS, 'All'), 5);
 });
 
 test('validateContactForm rejects empty or malformed fields with explicit errors', () => {
@@ -295,7 +295,7 @@ test('portfolio identity, live project screenshots, and certificate assets are c
   assert.equal(PROFILE.role, 'Full-Stack Developer');
   assert.equal(HERO_STATS.some((stat) => stat.id === 'cgpa'), false);
   const deployedProjects = PROJECTS.filter((project) => Boolean(project.liveUrl));
-  assert.equal(deployedProjects.length, 4);
+  assert.equal(deployedProjects.length, 5);
   for (const project of deployedProjects) {
     assert.ok(project.previewImage?.startsWith('/assets/projects/'));
   }

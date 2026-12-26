@@ -1,5 +1,5 @@
 export type ProjectCategory = 'All' | 'Full-Stack' | 'Systems & 3D' | 'Research & ML';
-export type ProjectSymbolKind = 'store' | 'workflow' | 'telemetry' | 'research';
+export type ProjectSymbolKind = 'store' | 'workflow' | 'telemetry' | 'research' | 'disk';
 export type SkillLevel = 'Beginner' | 'Intermediate' | 'Advanced';
 
 export interface ProjectItem {
@@ -113,7 +113,7 @@ export const PROFILE = {
 export const HERO_STATS: StatMetric[] = [
   {
     id: 'projects',
-    numericTarget: 4,
+    numericTarget: 5,
     decimals: 0,
     suffix: '',
     label: 'Featured Systems',
@@ -167,7 +167,7 @@ export const PROJECTS: ProjectItem[] = [
     highlights: [
       'Product search, category tabs, brand and price filters, sorting and a product page with specifications.',
       'Cart saved in the browser, wishlist saved to the user’s account, and checkout with ৳80 / ৳150 delivery charge and cash on delivery.',
-      'Order prices come from the database, and stock is checked and reduced inside one transaction.',
+      'Order prices come from the database, and stock is checked and reduced inside one transaction. Cancelling an order puts its stock back.',
     ],
     challenges: [
       'Stopping two customers from buying the last item at the same time, using a single SQL update that only succeeds when stock is left.',
@@ -193,7 +193,7 @@ export const PROJECTS: ProjectItem[] = [
     problem:
       'Factory teams often track orders, daily sewing output and QC results in separate spreadsheets, so it is hard to see which orders are running late.',
     solution:
-      'Built one place where merchandisers book orders, the production team logs daily output and inspections, and everyone sees each order’s stage and delivery risk.',
+      'Built one place where merchandisers book orders, the production team logs daily output and inspections, and everyone sees each order’s stage and which orders are late.',
     architectureNote:
       'React frontend with an Express.js REST API and PostgreSQL. Login uses JWT, and each route checks the user’s role (admin, merchandiser or production) before it runs.',
     stack: ['React', 'TypeScript', 'Node.js', 'Express.js', 'PostgreSQL', 'JWT', 'Tailwind CSS'],
@@ -204,40 +204,73 @@ export const PROJECTS: ProjectItem[] = [
     ],
     challenges: [
       'Making sure a shipment can never exceed the pieces that passed quality check.',
-      'Keeping the API small and readable with plain SQL queries instead of a heavy framework.',
+      'Locking the order row while a shipment or sewing entry is saved, so two people saving at the same moment cannot overwrite each other.',
     ],
     liveUrl: 'https://threadflow-five.vercel.app',
     githubUrl: 'https://github.com/Niazul11/threadflow',
     featured: true,
   },
   {
-    id: 'drop-tower',
+    id: 'file-system',
     index: '03',
+    symbol: 'disk',
+    title: 'File System Simulator',
+    subtitle: 'Unix-Style File System With Crash Recovery',
+    category: 'Systems & 3D',
+    year: '2026',
+    role: 'Systems & Front-End Developer',
+    previewDomain: 'niazul11.github.io',
+    previewImage: '/assets/projects/file-system-preview.png',
+    summary:
+      'A small Unix-style file system on a simulated 8 KB disk. Create files in a browser terminal, see every block they use, and cut the power in the middle of a write.',
+    problem:
+      'Creating one file changes several places on a disk. If the power goes out between two of those writes, the disk no longer agrees with itself.',
+    solution:
+      'Wrote the file system from scratch with inodes, bitmaps, directories and hard links, plus a write-ahead journal that finishes or discards an interrupted change after a restart.',
+    architectureNote:
+      'All state is stored as bytes in 128 blocks of 64 bytes, and only whole blocks can be read or written. The file system code does not depend on React; the terminal and the disk map only use it.',
+    stack: ['TypeScript', 'React', 'Vite'],
+    highlights: [
+      'A terminal with commands such as ls, ln, tree, find, rm -r, crash, reboot and fsck.',
+      'A map of the disk that shows what each block is used for and which blocks the last command wrote.',
+      'Tests cut the power after every single block write and check that nothing is damaged.',
+    ],
+    challenges: [
+      'Making every change all or nothing: new content goes to free blocks, and the change counts only after the journal has a commit block with a valid checksum.',
+      'Making recovery safe to repeat, because the power can also go out during the recovery itself.',
+    ],
+    liveUrl: 'https://niazul11.github.io/file-system-simulator/',
+    githubUrl: 'https://github.com/Niazul11/file-system-simulator',
+    featured: false,
+  },
+  {
+    id: 'drop-tower',
+    index: '04',
     symbol: 'telemetry',
     title: 'Drop-Tower Telemetry Lab',
     subtitle: 'Interactive 3D Physics & Telemetry Simulation',
     category: 'Systems & 3D',
     year: '2026',
-    role: 'WebGL & Full-Stack Developer',
+    role: 'Front-End & 3D Developer',
     previewDomain: 'drop-tower-telemetry-lab.vercel.app',
     previewImage: '/assets/projects/drop-tower-preview.png',
     summary:
-      'A real-time 3D vertical drop-tower physics lab rendering live free-fall kinematics, braking deceleration curves, and frame-accurate telemetry.',
+      'A 3D drop tower in the browser: choose a height and a planet, watch the capsule fall and brake, and read its speed, height and g-force.',
     problem:
-      'Standard physics textbooks present free-fall kinematics and magnetic braking as static equations rather than interactive time-series experiments.',
+      'Textbooks show free fall and braking as equations on a page, so it is hard to see how speed and g-force change during a real drop.',
     solution:
-      'Created an interactive Three.js WebGL vertical drop-tower rig paired with decoupled kinematic solvers and real-time HUD telemetry sampling.',
+      'Built a Three.js drop tower that plays back the calculated motion, with live readouts, charts and a comparison between planets.',
     architectureNote:
-      'Built on Three.js and WebGL inside a TypeScript React shell with decoupled kinematic solvers and real-time telemetry state sampling.',
+      'The physics is plain TypeScript, separate from React and Three.js. It works out the whole drop in 20 ms steps, and the 3D view and the charts read the same data.',
     stack: ['React', 'TypeScript', 'Three.js', 'WebGL'],
     highlights: [
-      'Engineered an interactive 3D drop-tower test rig with adjustable drop parameters and live motion playback.',
-      'Paired WebGL rendering with real-time velocity, acceleration, and altitude telemetry readouts.',
-      'Deployed live on Vercel for interactive browser experimentation.',
+      'Four drop heights and four gravity settings: Earth, Moon, Mars and Jupiter.',
+      'Speed, height, acceleration and g-force shown during the drop and as charts afterwards.',
+      'Tests check the physics formulas for every height and planet.',
     ],
     challenges: [
-      'Keeping Three.js requestAnimationFrame physics stepping decoupled from React state to sustain smooth 60fps rendering.',
-      'Calibrating impact deceleration curves so telemetry charts stay synchronized with the 3D carriage position.',
+      'Playing the drop by the clock instead of counting frames, so it takes the same time on a slow and a fast computer.',
+      'Getting the g-force right while braking: the seat stops the rider and also carries their weight, so both have to be counted.',
     ],
     liveUrl: 'https://drop-tower-telemetry-lab.vercel.app',
     githubUrl: 'https://github.com/Niazul11/drop-tower-telemetry-lab',
@@ -245,7 +278,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'dengue-ml',
-    index: '04',
+    index: '05',
     symbol: 'research',
     title: 'Early Dengue Detection',
     subtitle: 'Symptom-Based Machine Learning Research',
@@ -283,18 +316,10 @@ export const ARCHIVE_REPOS: ArchiveRepo[] = [
   {
     name: 'Hut-Bazar-OpenGL',
     language: 'C++',
-    description: 'Interactive 2D/3D computer graphics scene modeling a traditional market environment using OpenGL.',
+    description: 'Animated 2D scene of a village market in OpenGL, with day, night, rain and lightning.',
     githubUrl: 'https://github.com/Niazul11/Hut-Bazar-OpenGL',
     updatedAt: '2026',
     stars: 1,
-  },
-  {
-    name: 'file-system-simulator',
-    language: 'TypeScript',
-    description: 'Unix-style file system on a simulated disk, with inodes, a write-ahead journal and crash recovery shown block by block.',
-    githubUrl: 'https://github.com/Niazul11/file-system-simulator',
-    updatedAt: '2026',
-    stars: 0,
   },
 ];
 
