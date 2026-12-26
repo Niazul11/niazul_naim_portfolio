@@ -2,6 +2,7 @@
 
 [![Live Portfolio](https://img.shields.io/badge/Live_Portfolio-Visit_Site-008B8B?style=for-the-badge&logo=vercel&logoColor=white)](https://niazulnaimportfolio.vercel.app/)
 [![GitHub](https://img.shields.io/badge/GitHub-Niazul11-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Niazul11)
+[![CI](https://img.shields.io/github/actions/workflow/status/Niazul11/niazul_naim_portfolio/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/Niazul11/niazul_naim_portfolio/actions/workflows/ci.yml)
 [![React](https://img.shields.io/badge/React-19-149eca?style=for-the-badge&logo=react&logoColor=white)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-646cff?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
