@@ -137,7 +137,7 @@ export function JourneySection({ language, asPage = false }: JourneySectionProps
           </div>
         </motion.div>
 
-        {/* Compact Exploring Strip */}
+        {/* Currently exploring */}
         <motion.div
           ref={learningReveal.ref}
           {...learningReveal.revealProps}

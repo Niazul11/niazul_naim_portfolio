@@ -134,7 +134,7 @@ export function ContactSection({ language, asPage = false }: ContactSectionProps
       className="relative overflow-hidden bg-glass-mesh-contact py-12 md:py-16"
     >
       <div className="mx-auto max-w-6xl px-6 md:px-10">
-        {/* Aligned Section Header matching Journey, Work & Credentials */}
+        {/* Section header */}
         <motion.div
           initial={SECTION_HEADER_INITIAL}
           whileInView={SECTION_HEADER_VISIBLE}
@@ -173,7 +173,7 @@ export function ContactSection({ language, asPage = false }: ContactSectionProps
         </motion.div>
 
         <div className="mt-8 grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
-          {/* Contact Details Sidebar */}
+          {/* Contact details */}
           <div className="lg:col-span-4">
             <div
               onMouseMove={spotlight.onMouseMove}
@@ -211,7 +211,7 @@ export function ContactSection({ language, asPage = false }: ContactSectionProps
                   </div>
                 </div>
 
-                {/* Permanent Direct Phone Number + Quick Copy */}
+                {/* Phone number with copy button */}
                 <div>
                   <p className="font-semibold text-[var(--text-muted)]">{contact.phoneLabel}</p>
                   <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -243,7 +243,7 @@ export function ContactSection({ language, asPage = false }: ContactSectionProps
                   </div>
                 </div>
 
-                {/* Quick Contact Buttons (WhatsApp, LinkedIn, GitHub) */}
+                {/* WhatsApp, LinkedIn and GitHub */}
                 <div>
                   <p className="font-semibold text-[var(--text-muted)]">{contact.linksLabel}</p>
                   <div className="mt-2.5 flex flex-wrap gap-2">
@@ -280,7 +280,7 @@ export function ContactSection({ language, asPage = false }: ContactSectionProps
             </div>
           </div>
 
-          {/* Right Form Column — 100% Pure Frontend UI Flow */}
+          {/* Contact form */}
           <div className="lg:col-span-8">
             <motion.div
               ref={formReveal.ref}
@@ -526,7 +526,7 @@ export function ContactSection({ language, asPage = false }: ContactSectionProps
         </div>
       </div>
 
-      {/* Live Toast Feedback */}
+      {/* Toast message */}
       <AnimatePresence>
         {toastMessage && (
           <motion.div

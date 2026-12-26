@@ -90,7 +90,7 @@ export function HeroSection({
   const heroRafRef = useRef<number>(0);
   const tiltRafRef = useRef<number>(0);
 
-  // Calm continuous looping word-by-word reveal for centered "Hello, welcome to my portfolio."
+  // Shows the welcome line word by word, then starts again
   useEffect(() => {
     if (reducedMotion) {
       setVisibleWords(welcomeWords.length);
@@ -113,7 +113,7 @@ export function HeroSection({
           setVisibleWords(count);
           stepTimer = window.setTimeout(advance, 380);
         } else {
-          // Hold complete greeting visibly before restarting word-by-word loop
+          // Keep the full line on screen before starting again
           stepTimer = window.setTimeout(runCycle, 3400);
         }
       };
@@ -128,7 +128,7 @@ export function HeroSection({
     };
   }, [welcomeWords, reducedMotion]);
 
-  // Smooth whole-phrase transition between Full-Stack Developer and Frontend Developer
+  // Switch between the two job titles
   useEffect(() => {
     setRoleIndex(0);
     if (reducedMotion || hero.rotatingRoles.length <= 1) return;
@@ -196,7 +196,7 @@ export function HeroSection({
       onMouseMove={handleHeroMouseMove}
       className="relative overflow-hidden bg-glass-mesh-about"
     >
-      {/* Low-opacity architectural dot-grid + cursor prism glow */}
+      {/* Dot grid and the glow that follows the cursor */}
       <div
         aria-hidden="true"
         className="bg-hero-dot-grid pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_85%)] print:hidden"
@@ -209,7 +209,7 @@ export function HeroSection({
       )}
 
       <div className="relative mx-auto max-w-6xl px-6 pt-8 pb-14 md:px-10 md:pt-10 md:pb-16">
-        {/* Centered Larger Continuous Word-by-Word Welcome Intro with Color Transition */}
+        {/* Welcome line */}
         <div className="mb-8 flex justify-center md:mb-10">
           <div className="glass-panel inline-flex min-h-[3.1rem] items-center justify-center rounded-2xl px-5 py-2.5 sm:px-7">
             <p
@@ -238,11 +238,11 @@ export function HeroSection({
           </div>
         </div>
 
-        {/* Split Hero Row — Immediate Zero-Latency First Paint */}
+        {/* Intro text and portrait */}
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-          {/* Left: Concise Editorial Hierarchy */}
+          {/* Intro text */}
           <div className="lg:col-span-7">
-            {/* Live availability indicator */}
+            {/* Open to work */}
             <div className="glass-chip inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold text-[var(--accent)]">
               <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
                 {!reducedMotion && (
@@ -260,7 +260,7 @@ export function HeroSection({
               {profile.fullName}
             </h1>
 
-            {/* Smooth Unified Role Switcher (Full-Stack Developer <-> Frontend Developer) */}
+            {/* Job title */}
             <div className="mt-2.5 flex min-h-[2rem] items-center text-lg font-semibold tracking-[-0.015em] md:text-xl">
               <div className="inline-grid items-center">
                 <AnimatePresence initial={false}>
@@ -295,7 +295,7 @@ export function HeroSection({
               {profile.headlineTagline}
             </p>
 
-            {/* Clean Academic Credential & Location Line */}
+            {/* Degree and city */}
             <p className="mt-3.5 flex flex-wrap items-center gap-1.5 text-xs font-medium text-[var(--text-muted)]">
               <span>{hero.universityName}</span>
               <span aria-hidden="true">·</span>
@@ -305,7 +305,7 @@ export function HeroSection({
               </span>
             </p>
 
-            {/* Primary CTA + Secondary Contact CTA + Frosted Social Icon Squares + Quick Jump */}
+            {/* Buttons and social links */}
             <div className="mt-6 flex flex-wrap items-center gap-3 print:hidden">
               <a
                 href="#work"
@@ -356,14 +356,14 @@ export function HeroSection({
             </div>
           </div>
 
-          {/* Right: Interactive 3D Magnetic Portrait with Diamond Halo */}
+          {/* Portrait, tilts with the cursor */}
           <div className="flex justify-center lg:col-span-5 lg:justify-end">
             <div
               onMouseMove={handlePortraitMouseMove}
               onMouseLeave={handlePortraitMouseLeave}
               className="portrait-tilt-frame relative w-full max-w-[320px] sm:max-w-[350px]"
             >
-              {/* Diamond Crystalline Halo */}
+              {/* Glow behind the portrait */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -inset-4 rounded-[2.25rem] bg-gradient-to-tr from-[var(--diamond-glow)]/25 via-[var(--highlight)]/18 to-transparent blur-xl"
@@ -378,7 +378,7 @@ export function HeroSection({
           </div>
         </div>
 
-        {/* Full-Width Metrics Strip with Subtle Prism Color Accent */}
+        {/* Numbers */}
         <div
           className={`relative mt-10 overflow-hidden rounded-2xl bg-gradient-to-r from-[var(--accent-subtle)]/40 via-transparent to-[var(--highlight-subtle)]/40 ${getGlassSurfaceClass('card')}`}
         >
@@ -398,7 +398,7 @@ export function HeroSection({
           </div>
         </div>
 
-        {/* Clean Row of 3 Highlighted Focus Cards with Tinted Glass Accent */}
+        {/* Three focus cards */}
         <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
           {hero.focusAreas.map((area, idx) => {
             const useHighlight = idx === 1;

@@ -107,7 +107,7 @@ export function Navbar({
             scrolled ? 'py-2.5' : 'py-3.5'
           }`}
         >
-          {/* Left: Search + Brand */}
+          {/* Search and name */}
           <div className="flex min-w-0 items-center gap-1.5 sm:gap-3.5 shrink-0">
             <button
               type="button"
@@ -137,7 +137,7 @@ export function Navbar({
             </a>
           </div>
 
-          {/* Center: Highlighted frosted pill navigation links */}
+          {/* Page links */}
           <nav
             aria-label="Primary navigation"
             className="glass-panel hidden lg:flex items-center gap-0.5 rounded-2xl p-1"
@@ -175,7 +175,7 @@ export function Navbar({
             })}
           </nav>
 
-          {/* Right: Compact controls + 1 primary Download CV CTA */}
+          {/* Language, theme, settings and CV */}
           <div className="relative flex items-center gap-1.5 shrink-0 sm:gap-2" ref={popoverRef}>
             <div
               role="group"
@@ -409,7 +409,7 @@ export function Navbar({
         </div>
       </header>
 
-      {/* Slide-in Mobile Drawer */}
+      {/* Phone menu */}
       <AnimatePresence>
         {mobileOpen && (
           <div className="fixed inset-0 z-50 lg:hidden print:hidden">

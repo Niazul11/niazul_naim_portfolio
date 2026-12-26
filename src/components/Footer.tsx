@@ -73,7 +73,7 @@ export function Footer({ language, onNavigate }: FooterProps) {
         {...footerReveal.revealProps}
         className="mx-auto max-w-6xl px-6 md:px-10"
       >
-        {/* Top 3-zone Footer Grid: Brand+Tagline Left | Quick Nav Middle | Social Icons Right */}
+        {/* Name, page links and social icons */}
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:items-start">
           <div className="md:col-span-5">
             <a
@@ -146,7 +146,7 @@ export function Footer({ language, onNavigate }: FooterProps) {
           </div>
         </div>
 
-        {/* Bottom Copyright Row */}
+        {/* Copyright */}
         <div className="mt-8 border-t border-[var(--border-hairline)] pt-5">
           <p className="text-xs text-[var(--text-muted)]">{footer.copyright}</p>
         </div>

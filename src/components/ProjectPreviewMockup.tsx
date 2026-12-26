@@ -14,7 +14,7 @@ export function ProjectPreviewMockup({
 }: ProjectPreviewMockupProps) {
   const [imgError, setImgError] = useState(false);
 
-  // Research / non-deployed thesis project uses an architectural ML methodology card instead of a fake browser wireframe
+  // A research project without a screenshot shows its method instead
   if (!project.previewImage || imgError) {
     return (
       <div
@@ -72,7 +72,7 @@ export function ProjectPreviewMockup({
     <div
       className={`group/preview relative aspect-video w-full overflow-hidden rounded-xl border border-[var(--glass-border)] bg-[var(--surface)] ${className}`}
     >
-      {/* Clean Chrome Header without Nested Blur */}
+      {/* Browser bar */}
       <div className="flex h-7 items-center justify-between border-b border-[var(--glass-border)] bg-[var(--surface-elevated)]/90 px-3">
         <div className="flex items-center gap-1.5" aria-hidden="true">
           <span className="h-2 w-2 rounded-full bg-[var(--highlight)]/65" />
@@ -90,7 +90,7 @@ export function ProjectPreviewMockup({
         )}
       </div>
 
-      {/* Real Deployed Screenshot with Snappy Hover Zoom */}
+      {/* Screenshot of the live site */}
       <div className="relative h-[calc(100%-1.75rem)] w-full overflow-hidden bg-[var(--surface)]">
         <img
           src={project.previewImage}

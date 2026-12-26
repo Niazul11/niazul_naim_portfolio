@@ -11,7 +11,7 @@ export async function copyToClipboard(text: string): Promise<boolean> {
       return true;
     }
   } catch {
-    // Fall back to execCommand below in restricted preview contexts
+    // Not allowed here, use execCommand below
   }
 
   if (typeof document === 'undefined') return false;

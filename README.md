@@ -1,13 +1,13 @@
-# Md. Niazul Islam Naim — Portfolio
+# Md. Niazul Islam Naim
 
-[![Live Portfolio](https://img.shields.io/badge/Live_Portfolio-Visit_Site-008B8B?style=for-the-badge&logo=vercel&logoColor=white)](https://niazulnaimportfolio.vercel.app/)
+[![Live Portfolio](https://img.shields.io/badge/Live_Portfolio-Visit_Site-008B8B?style=for-the-badge&logo=cloudflare&logoColor=white)](https://niazulnaim.pages.dev/)
 [![GitHub](https://img.shields.io/badge/GitHub-Niazul11-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Niazul11)
 [![CI](https://img.shields.io/github/actions/workflow/status/Niazul11/niazul_naim_portfolio/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/Niazul11/niazul_naim_portfolio/actions/workflows/ci.yml)
 [![React](https://img.shields.io/badge/React-19-149eca?style=for-the-badge&logo=react&logoColor=white)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-646cff?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
 
-**[Live Portfolio](https://niazulnaimportfolio.vercel.app/)** · [Highlights](#highlights) · [Featured Work](#featured-work) · [Technology Stack](#technology-stack) · [Local Development](#local-development)
+**[Live Portfolio](https://niazulnaim.pages.dev/)** · [Highlights](#highlights) · [Featured Work](#featured-work) · [Technology Stack](#technology-stack) · [Local Development](#local-development)
 
 A responsive, accessible portfolio for **Md. Niazul Islam Naim**, a Computer Science and Engineering graduate of Daffodil International University who builds web applications and works on machine learning research.
 
@@ -32,11 +32,11 @@ The portfolio presents selected engineering projects, research work, education, 
 
 | Project | Category | Technology |
 |---|---|---|
-| [ThreadFlow](https://threadflow-five.vercel.app) | Garment order, production and shipment tracking | React, TypeScript, Node.js, Express, PostgreSQL, JWT |
-| [TechPulse](https://techpulse-sooty.vercel.app) | Electronics shop with cart, wishlist and checkout | React, TypeScript, Node.js, Express, PostgreSQL, JWT |
+| [ThreadFlow](https://threadflow.niajulnaim.workers.dev) | Garment order, production and shipment tracking | React, TypeScript, Node.js, Express, PostgreSQL, JWT |
+| [TechPulse](https://techpulse.niajulnaim.workers.dev) | Electronics shop with cart, wishlist and checkout | React, TypeScript, Node.js, Express, PostgreSQL, JWT |
 | [Early Dengue Detection](https://dengue-ml-website.vercel.app) | Machine learning research with an open dataset | Python, scikit-learn, pandas, JavaScript |
 | [File System Simulator](https://niazul11.github.io/file-system-simulator/) | Unix-style file system with crash recovery | TypeScript, React |
-| [Drop-Tower Telemetry Lab](https://drop-tower-telemetry-lab.vercel.app) | 3D physics simulation | React, TypeScript, Three.js |
+| [Drop-Tower Telemetry Lab](https://drop-tower-niazul.pages.dev) | 3D physics simulation | React, TypeScript, Three.js |
 
 ## Technology Stack
 
@@ -57,7 +57,7 @@ This site itself is built with the libraries below.
 - **Front end:** React, HTML, CSS, Tailwind CSS
 - **Back end and database:** Node.js, Express.js, REST APIs, JWT, PostgreSQL, MySQL
 - **Machine learning:** scikit-learn, pandas, NumPy
-- **Tools:** Git, GitHub, Vercel
+- **Tools:** Git, GitHub, Vercel, Cloudflare
 
 ## Project Structure
 
@@ -135,16 +135,16 @@ npm run build
 npm run preview
 ```
 
-Deploy the generated `dist/` directory to a static-hosting service such as Vercel, Netlify, or GitHub Pages. Configure the host to rewrite unknown paths to `index.html` so direct visits to `/work`, `/journey`, `/credentials`, and `/contact` work correctly.
+Deploy the generated `dist/` directory to a static-hosting service such as Cloudflare Pages, Vercel or Netlify. Configure the host to rewrite unknown paths to `index.html` so direct visits to `/work`, `/journey`, `/credentials`, and `/contact` work correctly.
 
 ## Content Management
 
 Update portfolio content in:
 
-- `src/data/portfolioData.ts` — profile information, projects, journey, education, certifications, and skills
-- `src/data/localization.ts` — English and Bengali interface content
-- `public/assets/` — CV, certificates, portrait, and project preview assets
-- `index.html` — SEO metadata and structured data
+- `src/data/portfolioData.ts`: profile information, projects, journey, education, certifications, and skills
+- `src/data/localization.ts`: English and Bengali interface content
+- `public/assets/`: CV, certificates, portrait, and project preview assets
+- `index.html`: SEO metadata and structured data
 
 ## Accessibility
 

@@ -117,7 +117,7 @@ export default function App() {
     try {
       localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settings));
     } catch {
-      // Ignore storage failures in restricted contexts
+      // Storage can be blocked, the page works without it
     }
   }, [settings, resolvedTheme]);
 

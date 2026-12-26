@@ -97,7 +97,7 @@ export function CredentialsSection({
       className="relative overflow-hidden bg-glass-mesh-credentials py-12 md:py-16"
     >
       <div className="mx-auto max-w-6xl px-6 md:px-10">
-        {/* Aligned Section Header matching Journey & Selected Work */}
+        {/* Section header */}
         <motion.div
           initial={SECTION_HEADER_INITIAL}
           whileInView={SECTION_HEADER_VISIBLE}
@@ -170,9 +170,9 @@ export function CredentialsSection({
           </div>
         </motion.div>
 
-        {/* Flush 2-Column Content Split */}
+        {/* Two columns */}
         <div className="mt-8 grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
-          {/* Sticky Left Overview Card */}
+          {/* Overview card */}
           <div className="lg:col-span-4">
             <div className={`space-y-5 rounded-2xl p-6 lg:sticky lg:top-24 ${getGlassSurfaceClass('panel', true)}`}>
               <p className="text-[15px] leading-[1.65] text-[var(--text-secondary)]">
@@ -229,13 +229,13 @@ export function CredentialsSection({
             </div>
           </div>
 
-          {/* Right Tab Content */}
+          {/* Tab content */}
           <motion.div
             ref={contentReveal.ref}
             {...contentReveal.revealProps}
             className="lg:col-span-8"
           >
-            {/* Technical Stack */}
+            {/* Skills */}
             <div className={activeTab === 'stack' ? 'block' : 'hidden print:block print:mt-6'}>
               <h3 className="mb-3 hidden font-mono-tabular text-xs font-medium text-[var(--highlight)] print:block">
                 {credentials.tabStack}
@@ -303,7 +303,7 @@ export function CredentialsSection({
               </div>
             </div>
 
-            {/* Education Vertical Timeline */}
+            {/* Education */}
             <div className={activeTab === 'education' ? 'block' : 'hidden print:block print:mt-6'}>
               <h3 className="mb-3 hidden font-mono-tabular text-xs font-medium text-[var(--highlight)] print:block">
                 {credentials.tabEducation}
@@ -345,7 +345,7 @@ export function CredentialsSection({
               </ol>
             </div>
 
-            {/* Verified Certifications Grid */}
+            {/* Certificates */}
             <div className={activeTab === 'certifications' ? 'block' : 'hidden print:block print:mt-6'}>
               <h3 className="mb-3 hidden font-mono-tabular text-xs font-medium text-[var(--highlight)] print:block">
                 {credentials.tabCertifications}
@@ -412,7 +412,7 @@ export function CredentialsSection({
         </div>
       </div>
 
-      {/* Certificate Viewer Modal */}
+      {/* Certificate viewer */}
       <AnimatePresence>
         {selectedCert && selectedCert.credentialUrl && (
           <motion.div

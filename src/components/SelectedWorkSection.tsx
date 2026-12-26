@@ -148,7 +148,7 @@ export function SelectedWorkSection({
           </div>
         </motion.div>
 
-        {/* Project Cards Grid */}
+        {/* Project cards */}
         <div
           data-testid="project-grid"
           className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2"
@@ -166,10 +166,10 @@ export function SelectedWorkSection({
                 className={`group flex h-full flex-col justify-between rounded-2xl p-5 hover:-translate-y-0.5 md:p-6 ${getGlassSurfaceClass('card', true)}`}
               >
                 <div className="flex flex-1 flex-col">
-                  {/* Top Aspect-Video Preview */}
+                  {/* Preview */}
                   <ProjectPreviewMockup project={project} />
 
-                  {/* Clean Unboxed Metadata + Featured Tag */}
+                  {/* Year, type and featured tag */}
                   <div className="mt-4 flex items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
                     <div className="flex items-center gap-2">
                       <span className="font-semibold text-[var(--highlight)]">
@@ -204,7 +204,7 @@ export function SelectedWorkSection({
                     {project.summary}
                   </p>
 
-                  {/* Tech stack square-rounded diamond glass chips */}
+                  {/* Tools used */}
                   <div className="mt-5 flex flex-wrap gap-1.5">
                     {project.stack.slice(0, 6).map((tech) => (
                       <span
@@ -222,7 +222,7 @@ export function SelectedWorkSection({
                   </div>
                 </div>
 
-                {/* Pinned Bottom Action Row */}
+                {/* Links */}
                 <div className="mt-6 flex flex-wrap items-center gap-5 border-t border-[var(--border-hairline)] pt-4 text-xs font-semibold">
                   <button
                     type="button"
@@ -264,7 +264,7 @@ export function SelectedWorkSection({
           </AnimatePresence>
         </div>
 
-        {/* Redesigned Compact Open-Source Archive Table */}
+        {/* Other repositories */}
         <motion.div
           ref={archiveReveal.ref}
           {...archiveReveal.revealProps}

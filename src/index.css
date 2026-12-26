@@ -3,7 +3,7 @@
 
 @layer base {
   :root {
-    /* Calm Glacier-Slate + Refined Diamond Accent Palette */
+    /* Light theme */
     --canvas: #f5f9fa;
     --bg-about: #f5f9fa;
     --bg-journey: #f1f6f8;
@@ -24,20 +24,20 @@
     --text-secondary: #223843;
     --text-muted: #4b6571;
 
-    /* Primary Accent: Deep Diamond Teal (WCAG AA with white) + Subtle Diamond Glow */
+    /* Teal, readable with white text (WCAG AA) */
     --accent: #007a7f;
     --accent-hover: #006165;
     --accent-contrast: #ffffff;
     --accent-subtle: rgba(0, 132, 138, 0.10);
     --diamond-glow: #2ae6df;
 
-    /* Secondary Accent: Glacier Prism Azure */
+    /* Blue */
     --highlight: #0284c7;
     --highlight-hover: #0369a1;
     --highlight-contrast: #ffffff;
     --highlight-subtle: rgba(2, 132, 199, 0.09);
 
-    /* Unified Frosted Glass Tokens */
+    /* Glass surfaces */
     --glass-bg: rgba(255, 255, 255, 0.74);
     --glass-bg-subtle: rgba(255, 255, 255, 0.58);
     --glass-bg-elevated: rgba(255, 255, 255, 0.92);
@@ -53,7 +53,7 @@
     --glass-shadow-hover: 0 18px 36px -14px rgba(9, 44, 58, 0.16);
     --glass-shadow-elevated: 0 22px 48px -16px rgba(9, 36, 48, 0.18);
 
-    /* Design System Radii & Rhythm */
+    /* Corners and spacing */
     --radius-sm: 0.375rem;
     --radius-md: 0.5rem;
     --radius-lg: 0.75rem;
@@ -83,20 +83,20 @@
     --text-secondary: #c1dce3;
     --text-muted: #84aab5;
 
-    /* Primary Accent: Pure Minecraft Diamond */
+    /* Teal */
     --accent: #3df2ea;
     --accent-hover: #7cf9f3;
     --accent-contrast: #031a1d;
     --accent-subtle: rgba(61, 242, 234, 0.14);
     --diamond-glow: #3df2ea;
 
-    /* Secondary Accent: Glacier Sky */
+    /* Blue */
     --highlight: #38bdf8;
     --highlight-hover: #7dd3fc;
     --highlight-contrast: #031420;
     --highlight-subtle: rgba(56, 189, 248, 0.14);
 
-    /* Unified Frosted Obsidian-Diamond Glass */
+    /* Glass surfaces */
     --glass-bg: rgba(9, 24, 38, 0.54);
     --glass-bg-subtle: rgba(8, 21, 34, 0.44);
     --glass-bg-elevated: rgba(10, 26, 41, 0.90);
@@ -245,7 +245,7 @@
 }
 
 @layer components {
-  /* Crisp, Fast Frosted Glass Surfaces (Compositor-Friendly Transitions & Zero Nested Blurs) */
+  /* Glass surfaces */
   .glass-card {
     background: var(--glass-bg);
     backdrop-filter: blur(10px) saturate(130%);
@@ -315,7 +315,7 @@
     box-shadow: var(--glass-shadow-elevated), var(--glass-border-glow-hover);
   }
 
-  /* Nested chips avoid stacking a second backdrop-filter inside blurred cards for crisp 60fps scrolling */
+  /* No second blur inside a blurred card, it makes scrolling slow */
   .glass-chip {
     background: var(--glass-chip-bg);
     border: 1px solid var(--glass-border);
@@ -323,7 +323,7 @@
     transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
   }
 
-  /* Interactive 3D Magnetic Portrait Frame */
+  /* Portrait frame */
   .portrait-tilt-frame {
     transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
     transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -335,7 +335,7 @@
   }
 }
 
-/* Subtle Dot-Grid Backdrop + Cursor Illumination */
+/* Dot grid and cursor glow */
 .bg-hero-dot-grid {
   background-image: radial-gradient(rgba(0, 122, 127, 0.09) 1px, transparent 1px);
   background-size: 24px 24px;
@@ -345,7 +345,7 @@
   background-image: radial-gradient(rgba(61, 242, 234, 0.11) 1px, transparent 1px);
 }
 
-/* Calm Blinking Terminal Cursor & Smooth Welcome Color Gradient */
+/* Welcome line cursor and colours */
 @keyframes terminal-blink {
   0%, 100% {
     opacity: 1;
@@ -406,7 +406,7 @@ html.reduce-motion .welcome-gradient-text {
   );
 }
 
-/* Calm Atmospheric Ambient Mesh Behind Frosted Surfaces */
+/* Soft colours behind the glass surfaces */
 .bg-glass-mesh-about {
   background-color: var(--bg-about);
   background-image:
