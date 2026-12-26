@@ -108,7 +108,7 @@ export function Navbar({
           }`}
         >
           {/* Left: Search + Brand */}
-          <div className="flex min-w-0 items-center gap-2.5 sm:gap-3.5 shrink-0">
+          <div className="flex min-w-0 items-center gap-1.5 sm:gap-3.5 shrink-0">
             <button
               type="button"
               onClick={onOpenCommandPalette}
@@ -133,7 +133,7 @@ export function Navbar({
               <span className="h-7 w-7 shrink-0 overflow-hidden rounded-full border border-[var(--border-strong)] bg-[var(--surface)] shadow-xs sm:h-8 sm:w-8">
                 <PortraitImage variant="avatar" className="h-full w-full" />
               </span>
-              <span className="truncate">{content.hero.profile.brandName}</span>
+              <span className="max-[339px]:sr-only">{content.hero.profile.brandName}</span>
             </a>
           </div>
 
@@ -209,7 +209,7 @@ export function Navbar({
               }
               aria-label={copy.themeToggleAria}
               title={resolvedTheme === 'dark' ? copy.lightLabel : copy.darkLabel}
-              className="glass-chip inline-flex h-8 w-8 items-center justify-center rounded-xl text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer sm:h-9 sm:w-9"
+              className="glass-chip hidden min-[380px]:inline-flex h-8 w-8 items-center justify-center rounded-xl text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer sm:h-9 sm:w-9"
             >
               {resolvedTheme === 'dark' ? (
                 <Sun className="h-4 w-4" aria-hidden="true" />
