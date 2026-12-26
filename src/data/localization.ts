@@ -773,9 +773,9 @@ export const LOCALIZED_PORTFOLIO: Record<AppLanguage, LocalizedContent> = {
         },
         {
           ...ARCHIVE_REPOS[1],
-          updatedAt: '২০২৫',
+          updatedAt: '২০২৬',
           description:
-            'সুশৃঙ্খল ফাইল অপারেশন, পারমিশন এবং ডিরেক্টরি ব্যবস্থাপনার জন্য Bash-চালিত অপারেটিং সিস্টেম ইউটিলিটি।',
+            'সিমুলেটেড ডিস্কে তৈরি Unix-ধাঁচের ফাইল সিস্টেম, যেখানে inode, journal এবং ক্র্যাশের পর পুনরুদ্ধার ব্লক ধরে ধরে দেখা যায়।',
         },
       ],
     },

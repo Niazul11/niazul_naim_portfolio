@@ -289,11 +289,11 @@ export const ARCHIVE_REPOS: ArchiveRepo[] = [
     stars: 1,
   },
   {
-    name: 'os-file-management-system',
-    language: 'Shell',
-    description: 'Bash-driven operating systems utility for structured file operations, permissions, and directory management.',
-    githubUrl: 'https://github.com/Niazul11/os-file-management-system',
-    updatedAt: '2025',
+    name: 'file-system-simulator',
+    language: 'TypeScript',
+    description: 'Unix-style file system on a simulated disk, with inodes, a write-ahead journal and crash recovery shown block by block.',
+    githubUrl: 'https://github.com/Niazul11/file-system-simulator',
+    updatedAt: '2026',
     stars: 0,
   },
 ];
