@@ -22,11 +22,13 @@ const en = {
   hero: {
     name: 'Md. Niazul Islam Naim',
     email: 'Email',
-    intro: 'I’m a full-stack developer in Dhaka. I build web apps with React, Node.js and PostgreSQL.',
-    study:
-      'For my thesis, we interviewed 1,018 patients at Dhaka Medical College Hospital to see how well symptoms alone can tell dengue apart. Each dot is one of them.',
+    intro:
+      'I’m a full-stack developer in Dhaka. I built an order tracker for garment factories and an online electronics shop.',
   },
   study: {
+    heading: 'Can you spot dengue from symptoms alone?',
+    intro:
+      'That was my thesis question. We asked 1,018 patients at Dhaka Medical College Hospital how their illness started. Every dot below is one patient.',
     canvasLabel: '1,018 dots, one for each patient.',
     positive: 'Dengue positive',
     negative: 'Dengue negative',
@@ -161,11 +163,13 @@ const bn: Content = {
   hero: {
     name: 'মোঃ নিয়াজুল ইসলাম নাঈম',
     email: 'ইমেইল',
-    intro: 'আমি ঢাকার একজন ফুল-স্ট্যাক ডেভেলপার। React, Node.js আর PostgreSQL দিয়ে ওয়েব অ্যাপ বানাই।',
-    study:
-      'থিসিসের জন্য আমরা ঢাকা মেডিকেল কলেজ হাসপাতালে ১,০১৮ জন রোগীর সাক্ষাৎকার নিয়েছি। জানতে চেয়েছি, শুধু উপসর্গ দেখে ডেঙ্গু কতটা আলাদা করা যায়। প্রতিটি বিন্দু তাঁদের একজন।',
+    intro:
+      'আমি ঢাকার একজন ফুল-স্ট্যাক ডেভেলপার। পোশাক কারখানার অর্ডার ট্র্যাকার আর একটি অনলাইন ইলেকট্রনিকস দোকান বানিয়েছি।',
   },
   study: {
+    heading: 'শুধু উপসর্গ দেখে কি ডেঙ্গু চেনা যায়?',
+    intro:
+      'এটাই ছিল আমার থিসিসের প্রশ্ন। ঢাকা মেডিকেল কলেজ হাসপাতালে ১,০১৮ জন রোগীর কাছে জানতে চেয়েছি, তাঁদের অসুস্থতা কীভাবে শুরু হয়েছিল। নিচের প্রতিটি বিন্দু একজন রোগী।',
     canvasLabel: '১,০১৮টি বিন্দু, প্রতি রোগীর জন্য একটি।',
     positive: 'ডেঙ্গু পজিটিভ',
     negative: 'ডেঙ্গু নেগেটিভ',

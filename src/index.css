@@ -194,12 +194,22 @@ h1 {
   line-height: 1.2;
 }
 
-.hero-text {
+.intro {
+  max-width: 40ch;
+  margin-block: clamp(1rem, 2vw, 1.5rem) 0.5rem;
+  font-size: clamp(1.25rem, 2.2vw, 1.625rem);
+  line-height: 1.35;
+}
+
+.study-intro {
   display: grid;
-  gap: 1rem 3rem;
-  margin-top: clamp(1.25rem, 2.5vw, 2rem);
-  font-size: 1.25rem;
-  line-height: 1.45;
+  gap: 0.75rem 3rem;
+  margin-top: clamp(2.5rem, 5vw, 3.75rem);
+}
+
+.study-intro h2 {
+  margin: 0;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
 }
 
 .study {
@@ -380,7 +390,7 @@ h1 {
 }
 
 @media (min-width: 48rem) {
-  .hero-text,
+  .study-intro,
   .study-notes {
     grid-template-columns: 1fr 1fr;
   }

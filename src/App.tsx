@@ -84,16 +84,16 @@ export default function App() {
       <main id="main">
         <section className="hero">
           <h1>{text.hero.name}</h1>
-          <div className="hero-text">
-            <div>
-              <p>{text.hero.intro}</p>
-              <p className="links">
-                <a href={LINKS.github}>GitHub</a>
-                <a href={LINKS.linkedin}>LinkedIn</a>
-                <a href={`mailto:${LINKS.email}`}>{text.hero.email}</a>
-              </p>
-            </div>
-            <p>{text.hero.study}</p>
+          <p className="intro">{text.hero.intro}</p>
+          <p className="links">
+            <a href={LINKS.github}>GitHub</a>
+            <a href={LINKS.linkedin}>LinkedIn</a>
+            <a href={`mailto:${LINKS.email}`}>{text.hero.email}</a>
+          </p>
+
+          <div className="study-intro">
+            <h2>{text.study.heading}</h2>
+            <p>{text.study.intro}</p>
           </div>
           <PatientDots text={text.study} language={language} />
           <div className="study-notes">
