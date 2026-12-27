@@ -73,7 +73,7 @@ test('every file the page shows is in the public folder', () => {
   const files = [
     LINKS.cv,
     '/assets/profile/portrait.jpg',
-    ...CONTENT.en.work.main.map((project) => project.image),
+    ...[...CONTENT.en.work.main, ...CONTENT.en.work.more].map((project) => project.image),
     ...CONTENT.en.about.certificates.items.map((item) => item.file).filter(Boolean),
   ];
   for (const file of files) assert.ok(existsSync(`public${file}`), file);

@@ -88,8 +88,8 @@ export function PatientDots({ text, language }: { text: Content['study']; langua
 
     const draw = () => {
       const style = getComputedStyle(canvas);
-      const ink = style.getPropertyValue('--ink');
-      const red = style.getPropertyValue('--red');
+      const ink = style.getPropertyValue('--fg');
+      const red = style.getPropertyValue('--positive');
       context.clearRect(0, 0, width, layout.height);
       for (const dot of dotsRef.current) {
         const parts: [string, number][] = [
@@ -106,9 +106,6 @@ export function PatientDots({ text, language }: { text: Content['study']; langua
         }
       }
     };
-
-    const dark = window.matchMedia('(prefers-color-scheme: dark)');
-    dark.addEventListener('change', draw);
 
     const resized = lastWidthRef.current !== width;
     lastWidthRef.current = width;
@@ -140,7 +137,6 @@ export function PatientDots({ text, language }: { text: Content['study']; langua
 
     return () => {
       cancelAnimationFrame(frame);
-      dark.removeEventListener('change', draw);
     };
   }, [view, width]);
 

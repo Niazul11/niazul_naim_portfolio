@@ -17,13 +17,13 @@ export const LINKS = {
 const en = {
   title: 'Md. Niazul Islam Naim, full-stack developer',
   skip: 'Skip to content',
-  nav: { work: 'Work', about: 'About', contact: 'Contact', cv: 'CV' },
+  nav: { label: 'On this page', study: 'Dengue study', more: 'More projects', about: 'About', contact: 'Contact', cv: 'CV' },
   switchTo: 'বাংলা',
   hero: {
     name: 'Md. Niazul Islam Naim',
     email: 'Email',
     intro:
-      'I’m a full-stack developer in Dhaka. I built an order tracker for garment factories and an online electronics shop.',
+      'Full-stack developer in Dhaka. I work with React, Node.js and PostgreSQL, and I’m open to developer jobs.',
   },
   study: {
     heading: 'Can you spot dengue from symptoms alone?',
@@ -60,7 +60,7 @@ const en = {
     links: { site: 'Try the demo', code: 'Code', data: 'Dataset' },
   },
   work: {
-    heading: 'Work',
+    moreHeading: 'More projects',
     hard: 'The hard part',
     live: 'Open the app',
     code: 'Code',
@@ -93,18 +93,21 @@ const en = {
     more: [
       {
         name: 'File System Simulator',
+        image: '/assets/projects/file-system-preview.png',
         about: 'A small Unix-style file system in the browser. Cut the power in the middle of a write and watch it repair itself.',
         live: 'https://niazul11.github.io/file-system-simulator/',
         code: 'https://github.com/Niazul11/file-system-simulator',
       },
       {
         name: 'Drop Tower',
+        image: '/assets/projects/drop-tower-preview.png',
         about: 'A 3D drop tower on Earth, the Moon, Mars or Jupiter, with live speed and g-force.',
         live: 'https://drop-tower-niazul.pages.dev',
         code: 'https://github.com/Niazul11/drop-tower-telemetry-lab',
       },
       {
         name: 'Hut Bazar',
+        image: '/assets/projects/hut-bazar-preview.png',
         about: 'A village market drawn in C++ and OpenGL, with day, night, rain and lightning.',
         live: '',
         code: 'https://github.com/Niazul11/Hut-Bazar-OpenGL',
@@ -145,7 +148,7 @@ const en = {
     },
   },
   contact: {
-    heading: 'Contact',
+    heading: 'Let’s talk',
     text: 'I’m open to developer jobs and freelance work. Email is the best way to reach me.',
     copy: 'Copy email',
     copied: 'Copied',
@@ -158,13 +161,13 @@ export type Content = typeof en;
 const bn: Content = {
   title: 'মোঃ নিয়াজুল ইসলাম নাঈম, ফুল-স্ট্যাক ডেভেলপার',
   skip: 'মূল লেখায় যান',
-  nav: { work: 'কাজ', about: 'পরিচয়', contact: 'যোগাযোগ', cv: 'সিভি' },
+  nav: { label: 'এই পাতায় আছে', study: 'ডেঙ্গু গবেষণা', more: 'আরও প্রজেক্ট', about: 'পরিচয়', contact: 'যোগাযোগ', cv: 'সিভি' },
   switchTo: 'English',
   hero: {
     name: 'মোঃ নিয়াজুল ইসলাম নাঈম',
     email: 'ইমেইল',
     intro:
-      'আমি ঢাকার একজন ফুল-স্ট্যাক ডেভেলপার। পোশাক কারখানার অর্ডার ট্র্যাকার আর একটি অনলাইন ইলেকট্রনিকস দোকান বানিয়েছি।',
+      'ঢাকার ফুল-স্ট্যাক ডেভেলপার। React, Node.js আর PostgreSQL দিয়ে কাজ করি। ডেভেলপার চাকরির জন্য প্রস্তুত আছি।',
   },
   study: {
     heading: 'শুধু উপসর্গ দেখে কি ডেঙ্গু চেনা যায়?',
@@ -201,7 +204,7 @@ const bn: Content = {
     links: { site: 'ডেমো দেখুন', code: 'কোড', data: 'ডেটাসেট' },
   },
   work: {
-    heading: 'কাজ',
+    moreHeading: 'আরও প্রজেক্ট',
     hard: 'কঠিন অংশ',
     live: 'অ্যাপ খুলুন',
     code: 'কোড',
@@ -252,7 +255,7 @@ const bn: Content = {
     certificates: { ...en.about.certificates, heading: 'সার্টিফিকেট' },
   },
   contact: {
-    heading: 'যোগাযোগ',
+    heading: 'কথা বলি',
     text: 'ডেভেলপার চাকরি ও ফ্রিল্যান্স কাজের জন্য প্রস্তুত আছি। ইমেইল করলেই সবচেয়ে সহজে পাবেন।',
     copy: 'ইমেইল কপি করুন',
     copied: 'কপি হয়েছে',

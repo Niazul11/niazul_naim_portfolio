@@ -1,21 +1,42 @@
-:root {
-  color-scheme: light dark;
-  --paper: #ffffff;
-  --ink: #15171c;
-  --quiet: #59606b;
-  --line: #d9dde2;
-  --red: #cf2318;
-  --gutter: clamp(1.25rem, 5vw, 3rem);
+/* Each project keeps the colour of its own app. The last blue is from the suit in the photo. */
+.tone-green {
+  --bg: #0f3f37;
+  --fg: #f1f8f5;
+  --quiet: #a5c8be;
+  --mark: #ff8fb1;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #121418;
-    --ink: #eceef1;
-    --quiet: #a0a7b1;
-    --line: #30343c;
-    --red: #ff6355;
-  }
+.tone-indigo {
+  --bg: #2a1f8f;
+  --fg: #f4f3ff;
+  --quiet: #c3bef3;
+  --mark: #ffc845;
+}
+
+.tone-red {
+  --bg: #8a1524;
+  --fg: #fff3f0;
+  --quiet: #f0bcb8;
+  --mark: #ffb199;
+  --positive: #ff9478;
+}
+
+.tone-paper {
+  --bg: #eef2f5;
+  --fg: #14181f;
+  --quiet: #515b68;
+  --mark: #1a56a0;
+}
+
+.tone-blue {
+  --bg: #17508f;
+  --fg: #f2f8ff;
+  --quiet: #b9d5f2;
+  --mark: #ffb3bf;
+}
+
+:root {
+  --edge: clamp(1.25rem, 4.5vw, 4.5rem);
 }
 
 *,
@@ -32,34 +53,45 @@ html {
 /* Anek is one type family drawn for both Latin and Bangla, so the two languages match */
 body {
   margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font: 400 1.125rem/1.55 'Anek Latin', 'Anek Bangla', system-ui, sans-serif;
+  background: #0f3f37;
+  font: 400 1.125rem/1.5 'Anek Latin', 'Anek Bangla', system-ui, sans-serif;
 }
 
 h1,
 h2,
 h3,
-h4,
 p,
-ul,
-dl,
-dd {
+ul {
   margin: 0;
   padding: 0;
 }
 
+ul {
+  list-style: none;
+}
+
 h1,
-h2,
-h3,
-h4 {
-  font-weight: 600;
-  line-height: 1.1;
+h2 {
+  font-weight: 700;
+  font-stretch: 125%;
+  letter-spacing: -0.03em;
+  line-height: 1;
   text-wrap: balance;
 }
 
+h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+:lang(bn) :is(h1, h2) {
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+
 p {
-  max-width: 62ch;
+  max-width: 58ch;
   text-wrap: pretty;
 }
 
@@ -76,11 +108,11 @@ a {
 }
 
 a:hover {
-  color: var(--red);
+  color: var(--mark);
 }
 
 :focus-visible {
-  outline: 3px solid var(--red);
+  outline: 3px solid var(--mark);
   outline-offset: 3px;
 }
 
@@ -95,125 +127,172 @@ button {
 }
 
 .lead {
-  font-size: 1.375rem;
-  line-height: 1.45;
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  line-height: 1.4;
+  max-width: 44ch;
 }
 
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1.5rem;
-  max-width: none;
+  gap: 0 1.25rem;
 }
 
-.links a {
-  padding-block: 0.4rem;
+.links :is(a, button) {
+  padding: 0.45rem 0;
+}
+
+.links button {
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+.links button:hover {
+  color: var(--mark);
 }
 
 .skip {
   position: absolute;
-  left: var(--gutter);
+  left: 1rem;
   top: -4rem;
-  background: var(--paper);
-  padding: 0.5rem 1rem;
   z-index: 1;
+  padding: 0.5rem 1rem;
+  background: #fff;
+  color: #14181f;
 }
 
 .skip:focus {
   top: 0.5rem;
 }
 
-.top,
-main {
-  max-width: 74rem;
-  margin-inline: auto;
-  padding-inline: var(--gutter);
+/* Side panel: on a phone it is simply the top of the page */
+
+.panel {
+  background: var(--bg);
+  color: var(--fg);
+  transition:
+    background-color 0.6s,
+    color 0.6s;
 }
 
-.top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-block: 1.25rem;
+.photo {
+  height: 62vw;
+  max-height: 22rem;
+  object-fit: cover;
+  object-position: 50% 22%;
 }
 
-.top nav {
-  display: flex;
-  gap: clamp(0.9rem, 3vw, 2rem);
-}
-
-.top a {
-  text-decoration: none;
-  padding-block: 0.6rem;
-}
-
-.top a:hover {
-  text-decoration: underline;
-}
-
-.language {
-  border: 0;
-  background: none;
-  padding: 0.6rem 0;
-  font-family: 'Anek Bangla', 'Anek Latin', sans-serif;
-}
-
-.language:hover {
-  color: var(--red);
-}
-
-section {
-  padding-block: clamp(4rem, 9vw, 7rem);
-}
-
-section + section {
-  border-top: 1px solid var(--line);
-}
-
-h2 {
-  font-size: clamp(2.25rem, 5vw, 3.5rem);
-  letter-spacing: -0.02em;
-  margin-bottom: clamp(2rem, 4vw, 3.25rem);
-}
-
-/* First screen */
-
-.hero {
-  padding-top: clamp(1.5rem, 4vw, 2.75rem);
+.who {
+  padding: 1.5rem var(--edge) 0;
 }
 
 h1 {
-  font-size: clamp(2.75rem, 8.2vw, 6.25rem);
-  letter-spacing: -0.035em;
-  line-height: 0.95;
+  font-size: clamp(2.25rem, 10vw, 3.5rem);
 }
 
-:lang(bn) h1,
-:lang(bn) h2 {
-  letter-spacing: 0;
-  line-height: 1.2;
+.who p {
+  margin-top: 0.75rem;
 }
 
-.intro {
-  max-width: 40ch;
-  margin-block: clamp(1rem, 2vw, 1.5rem) 0.5rem;
-  font-size: clamp(1.25rem, 2.2vw, 1.625rem);
-  line-height: 1.35;
+.panel nav {
+  display: none;
 }
 
-.study-intro {
+.panel .links {
+  padding: 0.5rem var(--edge) 1.5rem;
+}
+
+/* Sections */
+
+section {
+  padding: clamp(3rem, 5vw, 4.5rem) var(--edge);
+  background: var(--bg);
+  color: var(--fg);
+  overflow: hidden;
+}
+
+h2 {
+  font-size: clamp(2.75rem, 7.4vw, 6.75rem);
+  margin-bottom: clamp(1.25rem, 2vw, 2rem);
+}
+
+h2.is-question {
+  font-size: clamp(2.25rem, 4.8vw, 4.25rem);
+  max-width: 14em;
+}
+
+.columns {
   display: grid;
-  gap: 0.75rem 3rem;
-  margin-top: clamp(2.5rem, 5vw, 3.75rem);
+  gap: 2rem 3.5rem;
 }
 
-.study-intro h2 {
-  margin: 0;
-  font-size: clamp(1.75rem, 3vw, 2.25rem);
+.columns h3 {
+  margin-bottom: 0.4rem;
 }
+
+.columns .quiet {
+  margin-top: 0.75rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  max-width: none;
+  margin-top: 1.5rem;
+}
+
+.button,
+.choices button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.35rem 1.1rem;
+  border: 1.5px solid var(--fg);
+  border-radius: 0.3rem;
+  background: none;
+  color: var(--fg);
+  text-decoration: none;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.button.is-main,
+.button:hover,
+.choices button:hover,
+.choices button[aria-pressed='true'] {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.button.is-main:hover {
+  background: var(--mark);
+  border-color: var(--mark);
+}
+
+/* The app runs off the right and bottom edge, as if the page is a window onto it */
+.screen {
+  display: block;
+  margin: clamp(2rem, 3.5vw, 3rem) calc(var(--edge) * -1) calc(clamp(3rem, 5vw, 4.5rem) * -1) 0;
+}
+
+.screen img {
+  border-radius: 0.6rem 0 0;
+  transition: transform 0.4s;
+}
+
+.screen:hover img {
+  transform: translateY(-0.6rem);
+}
+
+/* Dengue study */
 
 .study {
-  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  margin-top: 2.5rem;
 }
 
 .dots {
@@ -240,134 +319,71 @@ h1 {
 }
 
 .dots-label.is-positive strong {
-  color: var(--red);
-}
-
-.finding {
-  margin-top: 1.25rem;
-  min-height: 2.9em;
-  font-size: 1.375rem;
-  line-height: 1.45;
-  max-width: 46ch;
+  color: var(--positive);
 }
 
 .choices {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-top: 1.5rem;
+  margin-top: 1.75rem;
 }
 
-.choices button,
-.button {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  padding: 0.35rem 1rem;
-  border: 1px solid var(--ink);
-  border-radius: 0.25rem;
-  background: none;
-  color: var(--ink);
-  text-decoration: none;
+.finding {
+  margin: 1.25rem 0 2rem;
+  min-height: 2.8em;
+  max-width: 46ch;
+  font-size: 1.375rem;
+  line-height: 1.4;
 }
 
-.choices button:hover,
-.button:hover {
-  border-color: var(--red);
-  color: var(--red);
-}
-
-.choices button[aria-pressed='true'] {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--paper);
-}
-
-.study-notes {
-  display: grid;
-  gap: 1.5rem 3rem;
-  margin-top: 2rem;
-}
-
-.study-notes .links {
-  margin-top: 0.75rem;
-}
-
-/* Work */
-
-.project {
-  display: grid;
-  gap: 1.5rem 3rem;
-}
-
-.project + .project {
-  margin-top: clamp(3.5rem, 7vw, 6rem);
-}
-
-.project-image {
-  border: 1px solid var(--line);
-  align-self: start;
-}
-
-.project h3 {
-  font-size: 2rem;
-  letter-spacing: -0.015em;
-  margin-bottom: 0.75rem;
-}
-
-.project h4 {
-  font-size: 1.125rem;
-  margin: 1.5rem 0 0.35rem;
-}
-
-.project .quiet {
-  margin-top: 1.25rem;
-}
-
-.project .links {
-  margin-top: 0.5rem;
-}
+/* More projects */
 
 .more {
-  list-style: none;
   display: grid;
-  gap: 2rem 3rem;
-  margin-top: clamp(3.5rem, 7vw, 6rem);
+  gap: 2.5rem 2rem;
+}
+
+.more img {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top left;
+  border-radius: 0.4rem;
 }
 
 .more h3 {
-  font-size: 1.375rem;
-  margin-bottom: 0.4rem;
-}
-
-.more .links {
-  margin-top: 0.4rem;
+  margin: 1rem 0 0.3rem;
 }
 
 /* About */
 
-.about {
+#about {
+  padding-top: 0;
+  scroll-margin-top: 3rem;
+}
+
+.facts {
   display: grid;
-  gap: 2rem 4rem;
+  gap: 3rem 3.5rem;
+  margin-top: 3rem;
 }
 
-.about > img {
-  max-width: 18rem;
+.facts li {
+  display: flex;
+  flex-direction: column;
+  margin-top: 1rem;
+  line-height: 1.4;
 }
 
-.about h3 {
-  font-size: 1.375rem;
-  margin: 3rem 0 0.75rem;
+.facts strong {
+  font-weight: 600;
 }
 
-.about dl > div {
-  display: grid;
-  gap: 0 2rem;
-  padding-block: 0.7rem;
-  border-top: 1px solid var(--line);
+.facts h3 {
+  color: var(--mark);
 }
 
-.about dd {
+.facts span {
   color: var(--quiet);
 }
 
@@ -375,40 +391,113 @@ h1 {
 
 .email {
   display: inline-block;
-  margin-top: 1.5rem;
-  font-size: clamp(1.6rem, 6vw, 3.75rem);
-  font-weight: 600;
+  margin-top: 2rem;
+  font-size: clamp(1.45rem, 4.6vw, 4rem);
+  font-weight: 700;
+  font-stretch: 110%;
   letter-spacing: -0.02em;
   line-height: 1.2;
 }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-block: 1.5rem 2rem;
+#contact .actions {
+  margin-bottom: 1.5rem;
 }
 
-@media (min-width: 48rem) {
-  .study-intro,
-  .study-notes {
+@media (min-width: 44rem) {
+  .columns,
+  .facts {
     grid-template-columns: 1fr 1fr;
-  }
-
-  .project {
-    grid-template-columns: 7fr 5fr;
   }
 
   .more {
     grid-template-columns: repeat(3, 1fr);
   }
 
-  .about {
-    grid-template-columns: 18rem 1fr;
+  .skills {
+    grid-column: 1 / -1;
   }
 
-  .about dl > div {
+  .skills ul {
+    display: grid;
     grid-template-columns: 1fr 1fr;
+    column-gap: 3.5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  #root {
+    display: grid;
+    grid-template-columns: 21.5rem minmax(0, 1fr);
+  }
+
+  .panel {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .photo {
+    flex: 1 1 0;
+    min-height: 9rem;
+    max-height: 24rem;
+    height: auto;
+    object-position: 50% 26%;
+  }
+
+  .who {
+    padding: 1.25rem 1.75rem 0;
+  }
+
+  h1 {
+    font-size: 1.875rem;
+  }
+
+  .who p {
+    margin-top: 0.6rem;
+    font-size: 1.0625rem;
+    line-height: 1.4;
+  }
+
+  .panel nav {
+    display: flex;
+    flex-direction: column;
+    margin-top: 1rem;
+  }
+
+  .panel nav a {
+    padding: 0.22rem 1.75rem;
+    border-left: 0.4rem solid transparent;
+    padding-left: 1.35rem;
+    color: var(--quiet);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .panel nav a:hover {
+    color: var(--fg);
+  }
+
+  .panel nav a[aria-current] {
+    border-color: var(--mark);
+    color: var(--fg);
+    font-weight: 600;
+  }
+
+  .panel .links {
+    margin-top: auto;
+    padding: 0.75rem 1.75rem 1rem;
+    font-size: 1.0625rem;
+  }
+
+  #contact {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
   }
 }
 
@@ -417,7 +506,9 @@ h1 {
     scroll-behavior: auto;
   }
 
-  .dots-label {
-    transition: none;
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
   }
 }

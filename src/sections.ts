@@ -1,4 +1,4 @@
-export type SectionId = 'work' | 'about' | 'contact';
+export type SectionId = 'work' | 'techpulse' | 'study' | 'more' | 'about' | 'contact';
 
 // The old site had separate pages. Their links still work and jump to the right part.
 const OLD_PAGES: Record<string, SectionId> = {

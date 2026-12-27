@@ -4,7 +4,9 @@ My portfolio: [niazulnaim.pages.dev](https://niazulnaim.pages.dev)
 
 [![CI](https://github.com/Niazul11/niazul_naim_portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/Niazul11/niazul_naim_portfolio/actions/workflows/ci.yml)
 
-The first screen shows 1,018 dots, one for each patient in my thesis on dengue symptoms. The dots split into dengue positive and dengue negative, and choosing a symptom shows how common it was in each group. Below that are my projects, education and contact details, in English and Bangla.
+One page in English and Bangla. A side panel keeps my photo, the menu and the links in view, and takes the colour of the project on screen.
+
+The dengue part shows 1,018 dots, one for each patient in my thesis. They split into dengue positive and dengue negative, and choosing a symptom shows how common it was in each group.
 
 ## How the dots work
 
@@ -18,7 +20,7 @@ The first screen shows 1,018 dots, one for each patient in my thesis on dengue s
 |---|---|
 | `src/content.ts` | All text in English and Bangla, and the links |
 | `src/App.tsx` | The page |
-| `src/index.css` | Colours, type and layout, for light and dark |
+| `src/index.css` | The colour of each section, type and layout |
 | `src/sections.ts` | Sends links from the old pages, such as `/work`, to the right section |
 | `src/site.test.ts` | Tests for the numbers, the dots, both languages and the files |
 
