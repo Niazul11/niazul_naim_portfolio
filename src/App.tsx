@@ -1,322 +1,212 @@
 import { useEffect, useState } from 'react';
-import { Check } from 'lucide-react';
-import { AnimatePresence, MotionConfig, motion } from 'motion/react';
-import { BackToTopButton } from './components/BackToTopButton';
-import { CommandPalette } from './components/CommandPalette';
-import { ContactSection } from './components/ContactSection';
-import { CredentialsSection } from './components/CredentialsSection';
-import { CvModal } from './components/CvModal';
-import { Footer } from './components/Footer';
-import { HeroSection } from './components/HeroSection';
-import { JourneySection } from './components/JourneySection';
-import { Navbar, type AccessibilitySettings } from './components/Navbar';
-import { ProjectModal } from './components/ProjectModal';
-import { ReadingProgressBar } from './components/ReadingProgressBar';
-import { SectionDivider } from './components/SectionDivider';
-import { SelectedWorkSection } from './components/SelectedWorkSection';
-import { SubpageBreadcrumb, SubpageFooterNav } from './components/SubpageChrome';
-import { getLocalizedPortfolio } from './data/localization';
-import { useActiveSection } from './hooks/useActiveSection';
-import {
-  getPageTitle,
-  getPathForRoute,
-  parseRouteFromPathname,
-  type PageRoute,
-} from './utils/routing';
-import { cycleThemePreference, resolveThemeMode } from './utils/theme';
-import { getGlassSurfaceClass } from './utils/uiClasses';
+import { CONTENT, LINKS, type Language } from './content';
+import { PatientDots } from './PatientDots';
+import { sectionForPath } from './sections';
 
-const SETTINGS_STORAGE_KEY = 'niazul-portfolio-preferences';
+const LANGUAGE_KEY = 'portfolio-language';
 
-const DEFAULT_SETTINGS: AccessibilitySettings = {
-  theme: 'system',
-  textScale: 'standard',
-  contrast: 'standard',
-  reducedMotion: false,
-  language: 'en',
-};
-
-function loadInitialSettings(): AccessibilitySettings {
+function getSavedLanguage(): Language {
   try {
-    const raw = localStorage.getItem(SETTINGS_STORAGE_KEY);
-    if (!raw) return DEFAULT_SETTINGS;
-    const parsed = JSON.parse(raw) as Partial<AccessibilitySettings>;
-    const theme =
-      parsed.theme === 'dark' || parsed.theme === 'light' || parsed.theme === 'system'
-        ? parsed.theme
-        : 'system';
-    return {
-      theme,
-      textScale: parsed.textScale === 'large' ? 'large' : 'standard',
-      contrast: parsed.contrast === 'high' ? 'high' : 'standard',
-      reducedMotion: Boolean(parsed.reducedMotion),
-      language: parsed.language === 'bn' ? 'bn' : 'en',
-    };
+    return localStorage.getItem(LANGUAGE_KEY) === 'bn' ? 'bn' : 'en';
   } catch {
-    return DEFAULT_SETTINGS;
+    return 'en';
   }
 }
 
-export default function App() {
-  const [settings, setSettings] = useState<AccessibilitySettings>(loadInitialSettings);
-  const [currentRoute, setCurrentRoute] = useState<PageRoute>(() =>
-    typeof window !== 'undefined' ? parseRouteFromPathname(window.location.pathname) : 'home'
-  );
-  const [systemPrefersDark, setSystemPrefersDark] = useState<boolean>(() =>
-    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
-      ? window.matchMedia('(prefers-color-scheme: dark)').matches
-      : false
-  );
-  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
-  const [cvOpen, setCvOpen] = useState(false);
-  const [commandOpen, setCommandOpen] = useState(false);
-  const [globalToast, setGlobalToast] = useState<string | null>(null);
+function CopyEmail({ label, done }: { label: string; done: string }) {
+  const [copied, setCopied] = useState(false);
 
-  const activeSection = useActiveSection();
-  const resolvedTheme = resolveThemeMode(settings.theme, systemPrefersDark);
-
-  useEffect(() => {
-    const onPopState = () => {
-      setCurrentRoute(parseRouteFromPathname(window.location.pathname));
-    };
-    window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
-  }, []);
-
-  useEffect(() => {
-    document.title = getPageTitle(currentRoute, settings.language);
-  }, [currentRoute, settings.language]);
-
-  useEffect(() => {
-    if (typeof window.matchMedia !== 'function') return;
-    const media = window.matchMedia('(prefers-color-scheme: dark)');
-    const onChange = (event: MediaQueryListEvent) => setSystemPrefersDark(event.matches);
-    media.addEventListener?.('change', onChange);
-    return () => media.removeEventListener?.('change', onChange);
-  }, []);
-
-  useEffect(() => {
-    const handleGlobalKey = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
-        event.preventDefault();
-        setCommandOpen((prev) => !prev);
-      }
-    };
-    window.addEventListener('keydown', handleGlobalKey);
-    return () => window.removeEventListener('keydown', handleGlobalKey);
-  }, []);
-
-  useEffect(() => {
-    const root = document.documentElement;
-    root.lang = settings.language;
-    root.classList.toggle('dark', resolvedTheme === 'dark');
-    root.classList.toggle('text-large', settings.textScale === 'large');
-    root.classList.toggle('high-contrast', settings.contrast === 'high');
-    root.classList.toggle('reduce-motion', settings.reducedMotion);
-
+  const copy = async () => {
     try {
-      localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settings));
+      await navigator.clipboard.writeText(LINKS.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
     } catch {
-      // Storage can be blocked, the page works without it
+      window.location.href = `mailto:${LINKS.email}`;
     }
-  }, [settings, resolvedTheme]);
-
-  const handleUpdateSettings = (patch: Partial<AccessibilitySettings>) => {
-    setSettings((prev) => ({ ...prev, ...patch }));
   };
-
-  const handleNavigate = (route: PageRoute) => {
-    const nextPath = getPathForRoute(route);
-    if (window.location.pathname !== nextPath) {
-      window.history.pushState({ route }, '', nextPath);
-    }
-    setCurrentRoute(route);
-    window.scrollTo({ top: 0, behavior: settings.reducedMotion ? 'auto' : 'smooth' });
-  };
-
-  const handleNavigateSection = (
-    target: 'about' | 'journey' | 'work' | 'credentials' | 'contact'
-  ) => {
-    if (currentRoute === 'home') {
-      window.requestAnimationFrame(() => {
-        document.getElementById(target)?.scrollIntoView({
-          behavior: settings.reducedMotion ? 'auto' : 'smooth',
-        });
-      });
-      return;
-    }
-    const routeMap: Record<typeof target, PageRoute> = {
-      about: 'home',
-      journey: 'journey',
-      work: 'work',
-      credentials: 'credentials',
-      contact: 'contact',
-    };
-    handleNavigate(routeMap[target]);
-  };
-
-  const showGlobalToast = (message: string) => {
-    setGlobalToast(message);
-    window.setTimeout(() => {
-      setGlobalToast((prev) => (prev === message ? null : prev));
-    }, 2600);
-  };
-
-  const localized = getLocalizedPortfolio(settings.language);
-  const selectedProject =
-    selectedProjectId
-      ? localized.work.projects.find((p) => p.id === selectedProjectId) ?? null
-      : null;
 
   return (
-    <MotionConfig reducedMotion={settings.reducedMotion ? 'always' : 'user'}>
-      <div className="min-h-screen bg-[var(--canvas)] text-[var(--text-primary)] transition-colors duration-150">
-        <div className={cvOpen ? 'print:hidden' : undefined}>
-          <ReadingProgressBar />
+    <button type="button" className="button" onClick={copy}>
+      <span aria-live="polite">{copied ? done : label}</span>
+    </button>
+  );
+}
 
-          <Navbar
-            settings={settings}
-            systemPrefersDark={systemPrefersDark}
-            activeSection={activeSection}
-            currentRoute={currentRoute}
-            onNavigate={handleNavigate}
-            onUpdateSettings={handleUpdateSettings}
-            onOpenCommandPalette={() => setCommandOpen(true)}
-          />
+export default function App() {
+  const [language, setLanguage] = useState<Language>(getSavedLanguage);
+  const text = CONTENT[language];
 
-          <main>
-            {currentRoute === 'home' ? (
-              <>
-                <HeroSection
-                  language={settings.language}
-                  reducedMotion={settings.reducedMotion}
-                />
+  useEffect(() => {
+    document.documentElement.lang = language;
+    document.title = text.title;
+    try {
+      localStorage.setItem(LANGUAGE_KEY, language);
+    } catch {
+      // The page works without saving the choice
+    }
+  }, [language, text.title]);
 
-                <SectionDivider />
+  useEffect(() => {
+    const section = sectionForPath(window.location.pathname);
+    if (!section) return;
+    const jump = () => document.getElementById(section)?.scrollIntoView({ behavior: 'instant' });
+    jump();
+    // Once more when the typeface has loaded, because it changes the line breaks
+    document.fonts.ready.then(jump);
+  }, []);
 
-                <JourneySection language={settings.language} />
+  return (
+    <>
+      <a className="skip" href="#main">
+        {text.skip}
+      </a>
 
-                <SectionDivider />
+      <header className="top">
+        <nav>
+          <a href="#work">{text.nav.work}</a>
+          <a href="#about">{text.nav.about}</a>
+          <a href="#contact">{text.nav.contact}</a>
+          <a href={LINKS.cv} target="_blank" rel="noreferrer">
+            {text.nav.cv}
+          </a>
+        </nav>
+        <button
+          type="button"
+          className="language"
+          lang={language === 'en' ? 'bn' : 'en'}
+          onClick={() => setLanguage(language === 'en' ? 'bn' : 'en')}
+        >
+          {text.switchTo}
+        </button>
+      </header>
 
-                <SelectedWorkSection
-                  language={settings.language}
-                  onSelectProject={(project) => setSelectedProjectId(project.id)}
-                />
+      <main id="main">
+        <section className="hero">
+          <h1>{text.hero.name}</h1>
+          <div className="hero-text">
+            <div>
+              <p>{text.hero.intro}</p>
+              <p className="links">
+                <a href={LINKS.github}>GitHub</a>
+                <a href={LINKS.linkedin}>LinkedIn</a>
+                <a href={`mailto:${LINKS.email}`}>{text.hero.email}</a>
+              </p>
+            </div>
+            <p>{text.hero.study}</p>
+          </div>
+          <PatientDots text={text.study} language={language} />
+          <div className="study-notes">
+            <p>{text.study.result}</p>
+            <div>
+              <p className="quiet">{text.study.caution}</p>
+              <p className="links">
+                <a href={LINKS.studySite}>{text.study.links.site}</a>
+                <a href={LINKS.studyCode}>{text.study.links.code}</a>
+                <a href={LINKS.studyData}>{text.study.links.data}</a>
+              </p>
+            </div>
+          </div>
+        </section>
 
-                <SectionDivider />
+        <section id="work">
+          <h2>{text.work.heading}</h2>
+          {text.work.main.map((project) => (
+            <article className="project" key={project.id}>
+              <a className="project-image" href={project.live} tabIndex={-1} aria-hidden="true">
+                <img src={project.image} alt={project.imageAlt} width={1280} height={720} loading="lazy" />
+              </a>
+              <div>
+                <h3>{project.name}</h3>
+                <p>{project.about}</p>
+                <h4>{text.work.hard}</h4>
+                <p>{project.hard}</p>
+                <p className="quiet">{project.stack}</p>
+                <p className="links">
+                  <a href={project.live}>{text.work.live}</a>
+                  <a href={project.code}>{text.work.code}</a>
+                </p>
+              </div>
+            </article>
+          ))}
+          <ul className="more">
+            {text.work.more.map((project) => (
+              <li key={project.name}>
+                <h3>{project.name}</h3>
+                <p>{project.about}</p>
+                <p className="links">
+                  {project.live && <a href={project.live}>{text.work.live}</a>}
+                  <a href={project.code}>{text.work.code}</a>
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
 
-                <CredentialsSection
-                  language={settings.language}
-                  onOpenCv={() => setCvOpen(true)}
-                />
+        <section id="about">
+          <h2>{text.about.heading}</h2>
+          <div className="about">
+            <img src="/assets/profile/portrait.jpg" alt={text.about.photoAlt} width={720} height={871} loading="lazy" />
+            <div>
+              <p className="lead">{text.about.text}</p>
 
-                <SectionDivider />
+              <h3>{text.about.skills.heading}</h3>
+              <dl>
+                {text.about.skills.items.map((skill) => (
+                  <div key={skill.name}>
+                    <dt>{skill.name}</dt>
+                    <dd>{skill.where}</dd>
+                  </div>
+                ))}
+              </dl>
 
-                <ContactSection language={settings.language} />
-              </>
-            ) : (
-              <>
-                <SubpageBreadcrumb
-                  currentRoute={currentRoute}
-                  language={settings.language}
-                  onNavigate={handleNavigate}
-                />
+              <h3>{text.about.education.heading}</h3>
+              <dl>
+                {text.about.education.items.map((item) => (
+                  <div key={item.name}>
+                    <dt>{item.name}</dt>
+                    <dd>
+                      {item.place}
+                      <br />
+                      {item.detail}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
 
-                {currentRoute === 'journey' && (
-                  <JourneySection language={settings.language} asPage />
-                )}
+              <h3>{text.about.certificates.heading}</h3>
+              <dl>
+                {text.about.certificates.items.map((item) => (
+                  <div key={item.name}>
+                    <dt>{item.file ? <a href={item.file}>{item.name}</a> : item.name}</dt>
+                    <dd>{item.by}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+        </section>
 
-                {currentRoute === 'work' && (
-                  <SelectedWorkSection
-                    language={settings.language}
-                    onSelectProject={(project) => setSelectedProjectId(project.id)}
-                    asPage
-                  />
-                )}
-
-                {currentRoute === 'credentials' && (
-                  <CredentialsSection
-                    language={settings.language}
-                    onOpenCv={() => setCvOpen(true)}
-                    asPage
-                  />
-                )}
-
-                {currentRoute === 'contact' && (
-                  <ContactSection language={settings.language} asPage />
-                )}
-
-                <SubpageFooterNav
-                  currentRoute={currentRoute}
-                  language={settings.language}
-                  onNavigate={handleNavigate}
-                />
-              </>
-            )}
-          </main>
-
-          <Footer
-            language={settings.language}
-            onNavigate={handleNavigate}
-          />
-        </div>
-
-        <ProjectModal
-          language={settings.language}
-          project={selectedProject}
-          onClose={() => setSelectedProjectId(null)}
-        />
-
-        <CvModal
-          language={settings.language}
-          open={cvOpen}
-          onClose={() => setCvOpen(false)}
-        />
-
-        <CommandPalette
-          open={commandOpen}
-          language={settings.language}
-          resolvedTheme={resolvedTheme}
-          onClose={() => setCommandOpen(false)}
-          onNavigateSection={handleNavigateSection}
-          onOpenProject={(project) => setSelectedProjectId(project.id)}
-          onOpenCv={() => setCvOpen(true)}
-          onToggleTheme={() =>
-            handleUpdateSettings({
-              theme: cycleThemePreference(settings.theme, systemPrefersDark),
-            })
-          }
-          onSwitchLanguage={() =>
-            handleUpdateSettings({
-              language: settings.language === 'en' ? 'bn' : 'en',
-            })
-          }
-          onNotify={showGlobalToast}
-        />
-
-        <BackToTopButton
-          language={settings.language}
-          reducedMotion={settings.reducedMotion}
-          hidden={Boolean(selectedProjectId) || cvOpen || commandOpen}
-        />
-
-        <AnimatePresence>
-          {globalToast && (
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 8 }}
-              transition={{ duration: 0.15 }}
-              role="status"
-              aria-live="polite"
-              className={`fixed bottom-5 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] shadow-xl print:hidden ${getGlassSurfaceClass('elevated')}`}
-            >
-              <Check className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-              <span>{globalToast}</span>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-    </MotionConfig>
+        <section id="contact">
+          <h2>{text.contact.heading}</h2>
+          <p className="lead">{text.contact.text}</p>
+          <a className="email" href={`mailto:${LINKS.email}`}>
+            {LINKS.email}
+          </a>
+          <div className="actions">
+            <CopyEmail label={text.contact.copy} done={text.contact.copied} />
+            <a className="button" href={LINKS.cv} download>
+              {text.contact.cv}
+            </a>
+          </div>
+          <p className="links">
+            <a href={LINKS.whatsapp}>WhatsApp</a>
+            <a href={LINKS.linkedin}>LinkedIn</a>
+            <a href={LINKS.github}>GitHub</a>
+            <a href={`tel:${LINKS.phone.replace(/[^+\d]/g, '')}`}>{LINKS.phone}</a>
+          </p>
+        </section>
+      </main>
+    </>
   );
 }

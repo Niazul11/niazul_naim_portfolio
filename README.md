@@ -1,162 +1,40 @@
-# Md. Niazul Islam Naim
+# niazulnaim.pages.dev
 
-[![Live Portfolio](https://img.shields.io/badge/Live_Portfolio-Visit_Site-008B8B?style=for-the-badge&logo=cloudflare&logoColor=white)](https://niazulnaim.pages.dev/)
-[![GitHub](https://img.shields.io/badge/GitHub-Niazul11-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Niazul11)
-[![CI](https://img.shields.io/github/actions/workflow/status/Niazul11/niazul_naim_portfolio/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/Niazul11/niazul_naim_portfolio/actions/workflows/ci.yml)
-[![React](https://img.shields.io/badge/React-19-149eca?style=for-the-badge&logo=react&logoColor=white)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Vite](https://img.shields.io/badge/Vite-646cff?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
+My portfolio: [niazulnaim.pages.dev](https://niazulnaim.pages.dev)
 
-**[Live Portfolio](https://niazulnaim.pages.dev/)** · [Highlights](#highlights) · [Featured Work](#featured-work) · [Technology Stack](#technology-stack) · [Local Development](#local-development)
+[![CI](https://github.com/Niazul11/niazul_naim_portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/Niazul11/niazul_naim_portfolio/actions/workflows/ci.yml)
 
-A responsive, accessible portfolio for **Md. Niazul Islam Naim**, a Computer Science and Engineering graduate of Daffodil International University who builds web applications and works on machine learning research.
+The first screen shows 1,018 dots, one for each patient in my thesis on dengue symptoms. The dots split into dengue positive and dengue negative, and choosing a symptom shows how common it was in each group. Below that are my projects, education and contact details, in English and Bangla.
 
-The portfolio presents selected engineering projects, research work, education, certifications, technical skills, and professional contact information in a polished single-page experience with dedicated routes.
+## How the dots work
 
-## Highlights
+- `src/study.ts` holds the totals from the [published dataset](https://doi.org/10.17632/t2h5528tc4.1) and works out where every dot goes. Only totals are used, not single patients' answers.
+- `src/PatientDots.tsx` draws the dots on a canvas and moves them from one arrangement to the next.
+- On a phone the two groups sit one above the other. If the visitor has asked their device for less motion, the dots change place without moving.
 
-- Responsive portfolio sections for About, Journey, Work, Credentials, and Contact
-- English and Bengali localization
-- Light, dark, and system theme modes
-- Standard and large text sizes
-- Standard and high-contrast accessibility modes
-- Reduced-motion support
-- Keyboard-accessible command palette (`Ctrl/Cmd + K`)
-- Project filtering and detailed project dialogs
-- Embedded CV preview and download
-- Reading progress and back-to-top controls
-- Browser-history-aware client-side navigation
-- SEO metadata, Open Graph tags, and structured Person data
+## Files
 
-## Featured Work
-
-| Project | Category | Technology |
-|---|---|---|
-| [ThreadFlow](https://threadflow.niajulnaim.workers.dev) | Garment order, production and shipment tracking | React, TypeScript, Node.js, Express, PostgreSQL, JWT |
-| [TechPulse](https://techpulse.niajulnaim.workers.dev) | Electronics shop with cart, wishlist and checkout | React, TypeScript, Node.js, Express, PostgreSQL, JWT |
-| [Early Dengue Detection](https://dengue-ml-website.vercel.app) | Machine learning research with an open dataset | Python, scikit-learn, pandas, JavaScript |
-| [File System Simulator](https://niazul11.github.io/file-system-simulator/) | Unix-style file system with crash recovery | TypeScript, React |
-| [Drop-Tower Telemetry Lab](https://drop-tower-niazul.pages.dev) | 3D physics simulation | React, TypeScript, Three.js |
-
-## Technology Stack
-
-This site itself is built with the libraries below.
-
-### Application
-
-- React 19
-- TypeScript
-- Vite
-- Tailwind CSS 4
-- Motion
-- Lucide React
-
-### Skills shown on the site
-
-- **Languages:** JavaScript, TypeScript, Python, SQL, C++
-- **Front end:** React, HTML, CSS, Tailwind CSS
-- **Back end and database:** Node.js, Express.js, REST APIs, JWT, PostgreSQL, MySQL
-- **Machine learning:** scikit-learn, pandas, NumPy
-- **Tools:** Git, GitHub, Vercel, Cloudflare
-
-## Project Structure
-
-```text
-src/
-├── App.tsx                  # Application shell and route composition
-├── main.tsx                 # React entry point
-├── index.css                # Global styles and design tokens
-├── components/              # Portfolio sections, dialogs, and UI components
-├── data/
-│   ├── localization.ts      # English and Bengali content
-│   └── portfolioData.ts     # Projects, skills, education, and profile data
-├── hooks/                   # Reveal, theme, navigation, and interaction hooks
-└── utils/                   # Routing, filtering, motion, theme, and UI helpers
-public/
-├── assets/
-│   ├── certificates/        # Credential documents and images
-│   ├── docs/                # Downloadable CV
-│   └── projects/            # Project preview artwork
-├── robots.txt
-└── sitemap.xml
-```
-
-## Routes
-
-| Route | View |
+| File | What it does |
 |---|---|
-| `/` | Portfolio overview |
-| `/journey` | Experience and education journey |
-| `/work` | Selected projects and project archive |
-| `/credentials` | Technical skills, education, and certifications |
-| `/contact` | Contact and professional profiles |
+| `src/content.ts` | All text in English and Bangla, and the links |
+| `src/App.tsx` | The page |
+| `src/index.css` | Colours, type and layout, for light and dark |
+| `src/sections.ts` | Sends links from the old pages, such as `/work`, to the right section |
+| `src/site.test.ts` | Tests for the numbers, the dots, both languages and the files |
 
-Aliases such as `/about`, `/projects`, `/skills`, and `/experience` are normalized to the corresponding portfolio routes.
+Built with React, TypeScript and Vite. The typeface is Anek, which has matching Latin and Bangla letters.
 
-## Local Development
-
-### Prerequisites
-
-- Node.js
-- npm
-
-### Installation
+## Run it
 
 ```bash
-git clone https://github.com/Niazul11/niazul_naim_portfolio.git
-cd niazul_naim_portfolio
 npm install
-```
-
-### Start the development server
-
-```bash
 npm run dev
 ```
 
-The app will be available at `http://localhost:3000`.
-
-### Available scripts
-
-| Command | Description |
-|---|---|
-| `npm run dev` | Start the Vite development server on port 3000 |
-| `npm run build` | Create a production build in `dist/` |
-| `npm run preview` | Preview the production build on port 3000 |
-| `npm run lint` | Run the TypeScript type check |
-| `npm run start` | Start Vite preview on port 3000 |
-| `npm run clean` | Remove the generated `dist/` directory |
-
-## Production Build
-
-```bash
-npm run lint
-npm run build
-npm run preview
-```
-
-Deploy the generated `dist/` directory to a static-hosting service such as Cloudflare Pages, Vercel or Netlify. Configure the host to rewrite unknown paths to `index.html` so direct visits to `/work`, `/journey`, `/credentials`, and `/contact` work correctly.
-
-## Content Management
-
-Update portfolio content in:
-
-- `src/data/portfolioData.ts`: profile information, projects, journey, education, certifications, and skills
-- `src/data/localization.ts`: English and Bengali interface content
-- `public/assets/`: CV, certificates, portrait, and project preview assets
-- `index.html`: SEO metadata and structured data
-
-## Accessibility
-
-The interface includes semantic sections, keyboard navigation, focus management, visible command and dialog controls, system-aware themes, configurable contrast and text scale, and reduced-motion handling.
+The site opens at `http://localhost:3000`. Before pushing, run `npm run lint`, `npm test` and `npm run build`.
 
 ## Contact
 
-- **Email:** [niajulnaim@gmail.com](mailto:niajulnaim@gmail.com)
-- **LinkedIn:** [linkedin.com/in/niazulnaim](https://www.linkedin.com/in/niazulnaim)
-- **GitHub:** [github.com/Niazul11](https://github.com/Niazul11)
-- **Location:** Dhaka, Bangladesh
+[niajulnaim@gmail.com](mailto:niajulnaim@gmail.com) · [LinkedIn](https://www.linkedin.com/in/niazulnaim)
 
-## License
-
-Portfolio source and content are owned by Md. Niazul Islam Naim. All rights reserved unless a separate license is explicitly added.
+The text, photo and CV belong to Md. Niazul Islam Naim.
