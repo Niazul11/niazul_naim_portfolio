@@ -146,7 +146,7 @@ export default function App() {
         <section id="about">
           <h2>{text.about.heading}</h2>
           <div className="about">
-            <img src="/assets/profile/portrait.jpg" alt={text.about.photoAlt} width={720} height={871} loading="lazy" />
+            <img src="/assets/profile/portrait.jpg" alt={text.about.photoAlt} width={720} height={880} loading="lazy" />
             <div>
               <p className="lead">{text.about.text}</p>
 
