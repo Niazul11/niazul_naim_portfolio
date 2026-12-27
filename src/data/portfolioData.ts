@@ -199,7 +199,8 @@ export const PROJECTS: ProjectItem[] = [
     stack: ['React', 'TypeScript', 'Node.js', 'Express.js', 'PostgreSQL', 'JWT', 'Tailwind CSS'],
     highlights: [
       'Orders, buyers, daily sewing output, quality inspections and shipment, with each order’s stage worked out from its quantities.',
-      'Dashboard with open orders, order value, late orders and shipments due in the next 30 days.',
+      'Dashboard with open orders, late orders, shipments due in the next 30 days and a chart of the pieces sewn each day against the target.',
+      'A history on every order: who created it, recorded output, checked or shipped pieces, and when.',
       'A forecast from the sewing pace that marks an order as at risk before it is late.',
       'JWT login with three roles: admin, merchandiser and production.',
     ],
