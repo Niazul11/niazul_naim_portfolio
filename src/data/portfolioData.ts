@@ -287,7 +287,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'Research & ML',
     year: '2026',
     role: 'Undergraduate thesis · Co-first author',
-    previewDomain: 'dengue-ml-website.vercel.app',
+    previewDomain: 'dengue-ml.pages.dev',
     previewImage: '/assets/projects/dengue-ml-preview.png',
     summary:
       'Hospital-based study of how well reported symptoms separate dengue-positive from dengue-negative patients, with an open dataset of 1,018 patients and a research demo that runs in the browser.',
@@ -308,7 +308,7 @@ export const PROJECTS: ProjectItem[] = [
       'Separating dengue-positive symptom signatures from seasonal viral fevers with overlapping fever and body-ache patterns.',
       'Checking how much the results depend on answers that patients gave after already knowing their test result.',
     ],
-    liveUrl: 'https://dengue-ml-website.vercel.app',
+    liveUrl: 'https://dengue-ml.pages.dev',
     githubUrl: 'https://github.com/Niazul11/dengue-symptom-ml',
     featured: false,
   },

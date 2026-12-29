@@ -34,7 +34,7 @@ The portfolio presents selected engineering projects, research work, education, 
 |---|---|---|
 | [ThreadFlow](https://threadflow.niajulnaim.workers.dev) | Garment order, production and shipment tracking | React, TypeScript, Node.js, Express, PostgreSQL, JWT |
 | [TechPulse](https://techpulse.niajulnaim.workers.dev) | Electronics shop with cart, wishlist and checkout | React, TypeScript, Node.js, Express, PostgreSQL, JWT |
-| [Early Dengue Detection](https://dengue-ml-website.vercel.app) | Machine learning research with an open dataset | Python, scikit-learn, pandas, JavaScript |
+| [Early Dengue Detection](https://dengue-ml.pages.dev) | Machine learning research with an open dataset | Python, scikit-learn, pandas, JavaScript |
 | [Linux File Manager](https://niazul11.github.io/file-system-simulator/) | File manager with a Linux terminal, on its own file system | TypeScript, React |
 | [Drop-Tower Telemetry Lab](https://drop-tower-niazul.pages.dev) | 3D physics simulation | React, TypeScript, Three.js |
 
